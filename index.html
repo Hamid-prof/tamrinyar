@@ -3,37 +3,33 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
-<title>تمرین‌یار | سامانه کلاس، مهلت و گزارش تأخیر</title>
+<title>تمرین‌یار | کلاس درسی ایتا</title>
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <style>
 :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--primary:#2563eb;--ok:#16a34a;--bad:#dc2626;--soft:#eff6ff;--warn:#d97706;--warnbg:#fef3c7}
 [data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--soft:#1e3a8a;--warnbg:#78350f}
 *{box-sizing:border-box;font-family:system-ui,Tahoma,sans-serif}
-body{margin:0;background:var(--bg);color:var(--text);padding:12px;padding-bottom:92px}
+body{margin:0;background:var(--bg);color:var(--text);padding:12px;padding-bottom:96px}
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-h1{font-size:17px;margin:0 0 4px}h2{font-size:14px;margin:0 0 10px;color:var(--primary)}h3{font-size:13px;margin:8px 0 6px}
+h1{font-size:17px;margin:0 0 4px}h2{font-size:14px;margin:0 0 10px;color:var(--primary)}
 p{margin:5px 0;font-size:13px;line-height:1.7}.muted{color:var(--muted);font-size:12px}
 .tabs{display:flex;gap:4px;position:fixed;bottom:0;left:0;right:0;background:var(--card);padding:6px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:20}
 .tabs button{flex:1;border:none;background:transparent;color:var(--muted);padding:9px 2px;border-radius:10px;font-size:11px;font-weight:bold;cursor:pointer}
 .tabs button.active{background:var(--primary);color:#fff}
 button.primary{background:var(--primary);color:#fff;border:none;padding:11px 14px;border-radius:12px;width:100%;font-size:13px;font-weight:bold;cursor:pointer}
 button.sec{background:#64748b;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer;margin-top:6px}
-button.danger{background:var(--bad);color:#fff;border:none;padding:7px 10px;border-radius:8px;font-size:11px;cursor:pointer}
 .grade-row{display:flex;gap:8px;margin-bottom:10px}
 .grade-row button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--muted);background:transparent;color:var(--text);font-weight:bold;font-size:12px;cursor:pointer}
 .grade-row button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .q{border-bottom:1px dashed #cbd5e1;padding:10px 0}.q:last-child{border-bottom:none}
 .opt{display:block;width:100%;text-align:right;margin:5px 0;padding:9px;border-radius:10px;border:1px solid #cbd5e1;background:transparent;color:var(--text);font-size:13px;cursor:pointer}
 .opt.correct{border-color:var(--ok);background:#dcfce7;color:#166534}.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#991b1b}
-[data-theme="dark"] .opt.correct{background:#14532d;color:#bbf7d0}[data-theme="dark"] .opt.wrong{background:#7f1d1d;color:#fecaca}
 .explain{font-size:12px;background:var(--soft);padding:8px;border-radius:8px;margin-top:6px}
 textarea,input,select{width:100%;padding:9px;border-radius:10px;border:1px solid #cbd5e1;background:transparent;color:var(--text);font-size:13px;margin-top:5px}
 .hidden{display:none}
 .badge{display:inline-block;background:var(--soft);color:var(--primary);padding:2px 7px;border-radius:7px;font-size:10px;font-weight:bold}
-.badge.green{background:#dcfce7;color:#166534}.badge.warn{background:var(--warnbg);color:#92400e}.badge.red{background:#fee2e2;color:#991b1b}
-.guide-step{background:var(--bg);padding:8px;border-radius:10px;margin-top:5px;font-size:12px}
-.code-box{background:var(--bg);border:1px dashed var(--primary);border-radius:10px;padding:8px;font-size:11px;word-break:break-all;direction:ltr;text-align:left;margin-top:6px;max-height:100px;overflow:auto}
-.bar{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-top:4px}.bar>div{height:100%;background:var(--primary)}
+.badge.green{background:#dcfce7;color:#166534}.badge.red{background:#fee2e2;color:#991b1b}
+.code-box{background:var(--bg);border:1px dashed var(--primary);border-radius:10px;padding:8px;font-size:11px;word-break:break-all;direction:ltr;text-align:left;margin-top:6px;max-height:90px;overflow:auto}
 .stat{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.stat>div{flex:1;min-width:70px;background:var(--soft);padding:8px 4px;border-radius:10px;text-align:center;font-size:11px;font-weight:bold}
 .stat .late{background:#fee2e2;color:#991b1b}
 .small-btn{padding:6px 10px;font-size:11px;border-radius:8px;border:1px solid var(--primary);background:transparent;color:var(--primary);cursor:pointer;margin:4px 2px 0 0;font-weight:bold}
@@ -42,44 +38,48 @@ textarea,input,select{width:100%;padding:9px;border-radius:10px;border:1px solid
 .bank-item input{width:auto;margin-top:4px}
 .warn-box{background:var(--warnbg);color:#92400e;border-radius:10px;padding:8px;font-size:12px;margin-top:8px;font-weight:bold}
 .ok-box{background:#dcfce7;color:#166534;border-radius:10px;padding:8px;font-size:12px;margin-top:8px;font-weight:bold}
-.report-box{font-size:11px;background:var(--bg);border-radius:10px;padding:8px;margin-top:6px;white-space:pre-wrap;line-height:1.6;max-height:240px;overflow:auto;border:1px solid #cbd5e1}
+.report-box{font-size:11px;background:var(--bg);border-radius:10px;padding:8px;margin-top:6px;white-space:pre-wrap;line-height:1.6;max-height:200px;overflow:auto;border:1px solid #cbd5e1}
 .result-item{border:1px solid #cbd5e1;border-radius:10px;padding:8px;margin-top:8px;font-size:12px}
 .result-item.late{border-color:var(--bad);background:#fff5f5}
-[data-theme="dark"] .result-item.late{background:#3b1515}
 .mother-box{border:2px dashed var(--warn);border-radius:12px;padding:10px;margin-top:12px;background:var(--bg)}
-.mother-box h3{margin:0 0 6px;font-size:13px;color:var(--warn)}
+.vision-box{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:14px;padding:12px;margin-top:10px;font-size:12px;line-height:1.7}
 .student-chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);padding:4px 8px;border-radius:8px;margin:3px;font-size:12px}
-.student-chip button{border:none;background:transparent;color:var(--bad);cursor:pointer;font-weight:bold}
 .roster-box{background:var(--bg);border-radius:10px;padding:8px;margin-top:8px}
+.class-card{border:1px solid #cbd5e1;border-radius:12px;padding:10px;margin-top:8px;font-size:12px}
+.class-card.active{border-color:var(--primary);background:var(--soft)}
 </style>
 </head>
 <body>
 
 <div class="card" style="background:var(--primary);color:#fff">
-  <h1>📚 تمرین‌یار کلاسی</h1>
-  <p style="margin:0;opacity:.95;font-size:12px">کتاب ← فصل ← درس ← بانک ۵۰ سؤالی ← کلاس و مهلت ← گزارش تأخیر</p>
+  <h1>🏫 تمرین‌یار | پیش‌نمایش «کلاس درسی ایتا»</h1>
+  <p style="margin:0;opacity:.95;font-size:12px">مدیر: ساخت کلاس | معلم: بانک سؤال و مهلت | دانش‌آموز و مادر: پاسخ و یادداشت</p>
   <p id="userGreet" style="margin-top:6px;font-size:11px;opacity:.9"></p>
 </div>
 
-<!-- تب دانش‌آموز -->
+<!-- دانش‌آموز -->
 <div id="view-student">
   <div class="card">
-    <h2>۱. دریافت تکلیف از معلم</h2>
-    <p class="muted">کد تکلیف (<b>T-...</b>) یا لینک تکلیف را وارد کنید یا نمونه را باز کنید:</p>
-    <input type="text" id="taskCodeInput" placeholder="T-... یا لینک تکلیف" />
-    <button class="primary" onclick="loadTaskFromInput()">بارگذاری تکلیف</button>
-    <div style="margin-top:6px">
-      <button class="small-btn" onclick="loadDemoTask()">نمونه تکلیف (با مهلت گذشته برای تست تأخیر)</button>
+    <h2>۱. عضویت در کلاس یا دریافت تکلیف</h2>
+    <div class="filter-row">
+      <input type="text" id="classJoinCodeInput" placeholder="کد کلاس (مثلاً 4A-1405)" />
+      <button class="sec" style="margin:0" onclick="joinClassByCode()">عضویت در کلاس</button>
+    </div>
+    <p id="joinClassMsg" class="muted"></p>
+    <div style="border-top:1px dashed #cbd5e1;margin-top:8px;padding-top:8px">
+      <input type="text" id="taskCodeInput" placeholder="کد تکلیف T-... یا لینک تکلیف" />
+      <button class="primary" onclick="loadTaskFromInput()">بارگذاری تکلیف</button>
+      <button class="small-btn" onclick="loadDemoTask()">نمونه تکلیف (مهلت گذشته)</button>
     </div>
     <div id="studentPickerBox" class="hidden" style="margin-top:8px">
-      <label class="muted">نام دانش‌آموز (در صورت نبود در ایتا انتخاب کنید):</label>
+      <label class="muted">دانش‌آموز:</label>
       <select id="studentNameSelect"></select>
     </div>
     <p id="taskInfo" class="muted" style="margin-top:8px"></p>
   </div>
 
   <div class="card">
-    <h2>۲. تمرین آزاد از بانک سؤال</h2>
+    <h2>۲. تمرین آزاد از بانک ۵۰ سؤالی هر درس</h2>
     <div class="grade-row">
       <button id="fg4" class="active" onclick="setFreeGrade(4)">پایه چهارم</button>
       <button id="fg5" onclick="setFreeGrade(5)">پایه پنجم</button>
@@ -90,7 +90,7 @@ textarea,input,select{width:100%;padding:9px;border-radius:10px;border:1px solid
     </div>
     <div class="filter-row">
       <select id="freeLesson"></select>
-      <button class="sec" style="margin:0" onclick="startFreePractice()">تمرین تصادفی ۵ سؤالی</button>
+      <button class="sec" style="margin:0" onclick="startFreePractice()">تمرین ۵ سؤالی</button>
     </div>
   </div>
 
@@ -99,171 +99,144 @@ textarea,input,select{width:100%;padding:9px;border-radius:10px;border:1px solid
     <p id="taskMeta" class="muted"></p>
     <div id="deadlineBox"></div>
     <div id="quizBox" style="margin-top:8px"></div>
-
     <div class="mother-box">
-      <h3>👩‍👧 بخش مادر / همراه دانش‌آموز</h3>
-      <p class="muted">پاسخ‌ها را مشاهده کنید؛ اگر توضیح یا مشکلی هست بنویسید تا معلم بررسی کند.</p>
-      <label class="muted">مربوط به کدام سؤال؟</label>
-      <select id="motherQuestionRef">
-        <option value="general">عمومی (کل تکلیف)</option>
-      </select>
-      <textarea id="motherNote" rows="2" placeholder="توضیح، مشکل یا نکته برای معلم..."></textarea>
+      <h3>👩‍👧 بخش مادر / همراه</h3>
+      <select id="motherQuestionRef"><option value="general">عمومی (کل تکلیف)</option></select>
+      <textarea id="motherNote" rows="2" placeholder="توضیح یا مشکل برای معلم..."></textarea>
       <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px">
-        <input type="checkbox" id="motherNeedsHelp" style="width:auto" />
-        نیاز به توضیح بیشتر / بررسی معلم دارد
+        <input type="checkbox" id="motherNeedsHelp" style="width:auto" /> نیاز به بررسی معلم دارد
       </label>
     </div>
-
-    <button class="primary" id="submitTaskBtn" style="margin-top:12px" onclick="submitStudentTask()">تصحیح و ثبت پاسخ</button>
-    <p class="muted" style="margin-top:4px">حتی پس از پایان مهلت می‌توانید ارسال کنید؛ تأخیر ثبت و به معلم گزارش می‌شود.</p>
+    <button class="primary" style="margin-top:12px" onclick="submitStudentTask()">تصحیح و ثبت پاسخ</button>
+    <p class="muted">حتی پس از مهلت می‌توانید ارسال کنید؛ تأخیر ثبت و گزارش می‌شود.</p>
     <div id="resultBox" class="hidden" style="margin-top:12px"></div>
   </div>
 </div>
 
-<!-- تب معلم -->
+<!-- معلم -->
 <div id="view-teacher" class="hidden">
-  <!-- ورود معلم -->
-  <div class="card" id="teacherLoginCard">
-    <h2>👩‍🏫 ورود معلم به سامانه</h2>
-    <p class="muted">پیش از ساخت تکلیف، مشخصات معلم و کلاس را وارد کنید:</p>
-    <input type="text" id="teacherNameInput" placeholder="نام و نام خانوادگی معلم" />
-    <input type="text" id="teacherSchoolInput" placeholder="نام مدرسه" />
-    <input type="text" id="teacherClassInput" placeholder="نام کلاس (مثلاً چهارم الف)" />
+  <div class="card">
+    <h2>👩‍🏫 پنل معلم</h2>
+    <select id="teacherSelectFromAdmin" onchange="pickTeacherFromAdmin()"></select>
+    <input type="text" id="teacherNameInput" placeholder="یا نام معلم را وارد کنید" />
     <button class="primary" style="margin-top:8px" onclick="loginTeacher()">ورود به پنل معلم</button>
-    <div id="teacherLoggedBox" class="hidden"></div>
+    <div id="teacherLoggedBox" class="hidden" style="margin-top:8px"></div>
   </div>
 
-  <!-- مدیریت دانش‌آموزان -->
-  <div class="card hidden" id="rosterCard">
-    <h2>👥 لیست دانش‌آموزان کلاس</h2>
-    <p class="muted">دانش‌آموزان را از مخاطبین ایتا، گروه ایتا یا دستی اضافه کنید:</p>
-    <div class="filter-row">
-      <button class="sec" style="margin:0" onclick="openContactPicker()">➕ از مخاطبین ایتا</button>
-      <button class="sec" style="margin:0" onclick="openGroupPicker()">➕ از گروه ایتا</button>
-    </div>
-    <div id="contactPickerBox" class="roster-box hidden"></div>
-    <div id="groupPickerBox" class="roster-box hidden"></div>
-
-    <div style="margin-top:8px">
-      <label class="muted">افزودن دستی دانش‌آموز:</label>
-      <div style="display:flex;gap:6px">
-        <input type="text" id="manualStudentInput" placeholder="نام دانش‌آموز" style="margin-top:0" />
-        <button class="small-btn" style="margin:0;white-space:nowrap" onclick="addManualStudent()">افزودن</button>
-      </div>
-    </div>
-
-    <p class="muted" id="rosterCount" style="margin-top:8px"></p>
-    <div id="rosterList"></div>
+  <div class="card hidden" id="teacherClassCard">
+    <h2>🏫 کلاس‌های من (ثبت‌شده توسط مدیر)</h2>
+    <div id="teacherClassesBox"></div>
   </div>
 
-  <!-- ساخت تکلیف -->
   <div class="card hidden" id="createTaskCard">
-    <h2>📝 ساخت تکلیف (کتاب ← فصل ← درس ← انتخاب سؤال)</h2>
-    <input type="text" id="newTitle" placeholder="عنوان تکلیف (مثلاً تکلیف ریاضی هفته سوم)" />
-
+    <h2>📝 ساخت تکلیف</h2>
+    <input type="text" id="newTitle" placeholder="عنوان تکلیف" />
     <div class="grade-row" style="margin-top:8px">
       <button id="tg4" class="active" onclick="setTeacherGrade(4)">پایه چهارم</button>
       <button id="tg5" onclick="setTeacherGrade(5)">پایه پنجم</button>
     </div>
-
-    <label class="muted">۱) کتاب درسی:</label>
-    <select id="tbSelect" onchange="populateChapters()"></select>
-
-    <label class="muted">۲) فصل کتاب:</label>
-    <select id="chapterSelect" onchange="populateLessons()"></select>
-
-    <label class="muted">۳) عنوان درس / سرفصل:</label>
-    <select id="lessonSelect" onchange="renderBank()"></select>
-
-    <div class="filter-row" style="margin-top:8px">
-      <select id="bankType" onchange="renderBank()">
-        <option value="all">همه انواع</option>
-        <option value="mcq">چندگزینه‌ای</option>
-        <option value="short">پاسخ کوتاه</option>
-        <option value="desc">تشریحی</option>
-      </select>
-      <input type="text" id="bankSearch" placeholder="جستجو در این درس..." oninput="renderBank()" />
+    <label class="muted">۱) کتاب درسی:</label><select id="tbSelect" onchange="populateChapters()"></select>
+    <label class="muted">۲) فصل:</label><select id="chapterSelect" onchange="populateLessons()"></select>
+    <label class="muted">۳) درس:</label><select id="lessonSelect" onchange="renderBank()"></select>
+    <div class="filter-row">
+      <select id="bankType" onchange="renderBank()"><option value="all">همه انواع</option><option value="mcq">چندگزینه‌ای</option><option value="short">کوتاه</option><option value="desc">تشریحی</option></select>
+      <input type="text" id="bankSearch" placeholder="جستجو..." oninput="renderBank()" />
     </div>
-
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
       <span class="muted" id="bankCount"></span>
       <div>
         <button class="small-btn" onclick="pickRandom(5)">🎲 ۵ تصادفی</button>
-        <button class="small-btn" onclick="pickAll()">انتخاب همه</button>
         <button class="small-btn" onclick="clearSelection()">پاک کردن</button>
       </div>
     </div>
-
-    <div id="bankBox" style="margin-top:6px;max-height:320px;overflow:auto"></div>
-
+    <div id="bankBox" style="margin-top:6px;max-height:260px;overflow:auto"></div>
     <div style="margin-top:10px;border-top:1px dashed #cbd5e1;padding-top:10px">
-      <b class="muted">افزودن سؤال دلخواه معلم به این درس:</b>
-      <select id="customType">
-        <option value="mcq">چندگزینه‌ای</option>
-        <option value="short">پاسخ کوتاه / عددی</option>
-        <option value="desc">تشریحی</option>
-      </select>
-      <input type="text" id="customQ" placeholder="متن سؤال" />
-      <input type="text" id="customOpts" placeholder="گزینه‌ها با ~ (چندگزینه‌ای): ۳~۴~۵" />
-      <input type="text" id="customAns" placeholder="پاسخ درست / پاسخ‌های قابل قبول / کلیدواژه‌ها با ~" />
-      <input type="text" id="customExp" placeholder="توضیح یا پاسخ نمونه" />
-      <button class="sec" style="width:100%" onclick="addCustomQuestion()">افزودن به این درس و تکلیف</button>
-    </div>
-
-    <!-- انتخاب دانش‌آموزان -->
-    <div style="margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:10px">
-      <b class="muted">۴) ارسال به کدام دانش‌آموزان؟</b>
+      <b class="muted">۴) گیرندگان (کلاس انتخاب‌شده):</b>
       <div id="targetStudentsBox" class="roster-box"></div>
     </div>
-
-    <!-- مهلت -->
-    <div style="margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:10px">
-      <b class="muted">۵) تعیین مهلت ارسال پاسخ (تاریخ و ساعت):</b>
+    <div style="margin-top:10px;border-top:1px dashed #cbd5e1;padding-top:10px">
+      <b class="muted">۵) مهلت ارسال:</b>
       <input type="datetime-local" id="deadlineInput" onchange="updateDeadlinePreview()" />
       <div style="margin-top:6px">
         <button class="small-btn" onclick="setDeadlinePreset(1)">+۱ ساعت</button>
-        <button class="small-btn" onclick="setDeadlinePreset(6)">+۶ ساعت</button>
         <button class="small-btn" onclick="setDeadlinePreset(24)">+۲۴ ساعت</button>
-        <button class="small-btn" onclick="setDeadlinePreset(72)">+۳ روز</button>
         <button class="small-btn" style="border-color:var(--bad);color:var(--bad)" onclick="setPastDeadline()">گذشته (تست تأخیر)</button>
       </div>
       <p class="muted" id="deadlinePreview"></p>
     </div>
-
     <p class="muted" id="selectedSummary" style="margin-top:8px"></p>
-    <button class="primary" style="margin-top:8px" onclick="createTask()">۶) ساخت و ارسال تکلیف به دانش‌آموزان</button>
+    <button class="primary" style="margin-top:8px" onclick="createTask()">۶) ساخت و ارسال تکلیف</button>
     <div id="createdTaskBox" class="hidden" style="margin-top:10px"></div>
   </div>
 
-  <!-- کارنامه -->
   <div class="card hidden" id="resultsCard">
-    <h2>📊 کارنامه، پاسخ‌ها و گزارش تأخیرها</h2>
-    <p class="muted">کد نتیجه (<b>R-...</b>) یا لینک نتیجه دانش‌آموز را بچسبانید یا نتایج همین مرورگر خودکار اضافه می‌شوند:</p>
+    <h2>📊 کارنامه، پاسخ‌ها و تأخیرها</h2>
     <input type="text" id="resultCodeInput" placeholder="R-..." />
-    <button class="sec" onclick="addStudentResult()">افزودن دستی به کارنامه</button>
+    <button class="sec" onclick="addStudentResult()">افزودن دستی</button>
     <div id="classStats" style="margin-top:10px"></div>
     <div id="resultsList" style="margin-top:10px"></div>
   </div>
 </div>
 
-<!-- تب راهنما -->
-<div id="view-guide" class="hidden">
+<!-- مدیر -->
+<div id="view-admin" class="hidden">
   <div class="card">
-    <h2>راهنمای مادر: چطور به بچه توضیح بدهم؟</h2>
-    <div id="guideBox"></div>
+    <h2>🏫 پنل مدیر (مفهوم «کلاس درسی» در ایتا)</h2>
+    <div class="vision-box">
+      <b>💡 چشم‌انداز محصول برای ایتا:</b><br/>
+      در ایتا «گروه» و «کانال» داریم؛ پیشنهاد ما افزودن دکمه بومی <b>«ایجاد کلاس درسی»</b> کنار آن‌هاست. مدیر مدرسه یک‌بار در سال تحصیلی، معلم و دانش‌آموزان کلاس را تعیین می‌کند و معلم در همین کلاس، تکلیف از بانک سؤال کتاب‌های درسی می‌سازد، مهلت می‌دهد و کارنامه/تأخیر/یادداشت مادر را می‌بیند.
+    </div>
+    <input type="text" id="adminNameInput" placeholder="نام مدیر / مدرسه" />
+    <input type="text" id="adminYearInput" placeholder="سال تحصیلی (۱۴۰۵-۱۴۰۶)" />
+    <button class="primary" style="margin-top:8px" onclick="loginAdmin()">ورود مدیر</button>
+    <div id="adminLoggedBox" class="hidden" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card hidden" id="adminClassCard">
+    <h2>➕ ساخت کلاس جدید</h2>
+    <input type="text" id="newClassName" placeholder="نام کلاس (مثلاً چهارم الف)" />
+    <input type="text" id="newClassTeacher" placeholder="نام معلم" />
+    <input type="text" id="newClassCode" placeholder="کد عضویت کلاس (مثلاً 4A-1405)" />
+    <button class="primary" style="margin-top:8px" onclick="createClassByAdmin()">ثبت کلاس و معلم</button>
+    <div id="adminClassesList" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card hidden" id="adminRosterCard">
+    <h2>👥 دانش‌آموزان کلاس انتخاب‌شده</h2>
+    <p class="muted" id="selectedClassInfo"></p>
+    <div class="filter-row">
+      <button class="sec" style="margin:0" onclick="openAdminGroupPicker()">➕ از گروه ایتا</button>
+      <button class="sec" style="margin:0" onclick="toggleBulkStudents()">➕ ورود دسته‌جمعی</button>
+    </div>
+    <div id="adminGroupPickerBox" class="roster-box hidden"></div>
+    <div id="adminBulkBox" class="roster-box hidden">
+      <textarea id="adminBulkInput" rows="4" placeholder="هر خط یک نام:&#10;زهرا محمدی&#10;علی رضایی"></textarea>
+      <button class="small-btn" onclick="importBulkStudents()">وارد کردن</button>
+    </div>
+    <div style="margin-top:8px;display:flex;gap:6px">
+      <input type="text" id="adminManualStudent" placeholder="نام دانش‌آموز" style="margin-top:0" />
+      <button class="small-btn" style="margin:0;white-space:nowrap" onclick="addManualStudentAdmin()">افزودن</button>
+    </div>
+    <p class="muted" style="margin-top:8px"><b>کد عضویت کلاس:</b></p>
+    <div class="code-box" id="adminClassCodeBox"></div>
+    <button class="small-btn" onclick="copyEl('adminClassCodeBox')">کپی کد کلاس</button>
+    <p class="muted" id="adminRosterCount" style="margin-top:10px"></p>
+    <div id="adminRosterList"></div>
+  </div>
+
+  <div class="card hidden" id="adminReportCard">
+    <h2>📈 گزارش مدرسه و تأخیرها</h2>
+    <div id="adminReportBox" class="muted">هنوز گزارشی ثبت نشده.</div>
   </div>
 </div>
 
-<!-- تب پرسش -->
-<div id="view-ask" class="hidden">
+<!-- راهنما -->
+<div id="view-guide" class="hidden">
   <div class="card">
-    <h2>پرسش از معلم / پشتیبان</h2>
-    <textarea id="askText" rows="3" placeholder="اگر تمرین یا مبحثی سخت بود بنویسید..."></textarea>
+    <h2>👩‍👧 راهنمای مادر و پرسش از معلم</h2>
+    <textarea id="askText" rows="3" placeholder="سؤال یا مشکل خود را بنویسید..."></textarea>
     <button class="primary" style="margin-top:8px" onclick="askTeacher()">ثبت سؤال</button>
     <p id="askMsg" class="muted"></p>
-  </div>
-  <div class="card">
-    <h2>سؤال‌های ثبت‌شده من</h2>
     <div id="askList" class="muted">موردی ثبت نشده است.</div>
   </div>
 </div>
@@ -271,1416 +244,327 @@ textarea,input,select{width:100%;padding:9px;border-radius:10px;border:1px solid
 <div class="tabs">
   <button id="tab-student" class="active" onclick="switchView('student')">📝 دانش‌آموز</button>
   <button id="tab-teacher" onclick="switchView('teacher')">👩‍🏫 معلم</button>
+  <button id="tab-admin" onclick="switchView('admin')">🏫 مدیر / کلاس</button>
   <button id="tab-guide" onclick="switchView('guide')">👩‍👧 راهنما</button>
-  <button id="tab-ask" onclick="switchView('ask')">❓ پرسش</button>
 </div>
 
 <script>
 const EitaaApp = window.Eitaa?.WebApp;
 if (EitaaApp) {
-  EitaaApp.ready();
-  EitaaApp.expand();
+  EitaaApp.ready(); EitaaApp.expand();
   document.documentElement.dataset.theme = EitaaApp.colorScheme || "light";
   if (EitaaApp.BackButton) {
     EitaaApp.BackButton.show();
     EitaaApp.BackButton.onClick(() => {
       const active = document.querySelector('.tabs button.active')?.id;
-      if (active && active !== 'tab-student') switchView('student');
-      else EitaaApp.close();
+      if (active && active !== 'tab-student') switchView('student'); else EitaaApp.close();
     });
   }
 }
 let eitaaUserName = "دانش‌آموز";
 try {
   const u = JSON.parse(EitaaApp?.initDataUnsafe?.user || "{}");
-  if (u.first_name) {
-    eitaaUserName = u.first_name;
-    document.getElementById('userGreet').textContent = `سلام ${u.first_name} عزیز 👋`;
-  }
+  if (u.first_name) { eitaaUserName = u.first_name; document.getElementById('userGreet').textContent = `سلام ${u.first_name} عزیز 👋`; }
 } catch {}
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
-function fa(n){return String(n).replace(/\d/g,d=>FA_DIGITS[+d]);}
-function normalizeDigits(str) {
-  return String(str)
-    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/[٫،]/g, '.')
-    .replace(/\s+/g, '')
-    .toLowerCase();
-}
-function encodeData(obj) {
-  const json = JSON.stringify(obj);
-  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-}
-function decodeData(str) {
-  try {
-    let clean = String(str || "").trim();
-    const m = clean.match(/[TR]-[A-Za-z0-9\-_]+/);
-    if (m) clean = m[0];
-    clean = clean.replace(/^[TR]-/,'');
-    const s = clean.replace(/-/g,'+').replace(/_/g,'/');
-    const padded = s + "=".repeat((4 - s.length % 4) % 4);
-    const json = decodeURIComponent(escape(atob(padded)));
-    return JSON.parse(json);
-  } catch { return null; }
-}
-function fmtFaTime(ts) {
-  if (!ts) return "-";
-  try { return new Date(ts).toLocaleString('fa-IR'); } catch { return String(ts); }
-}
-function humanDuration(ms) {
-  const abs = Math.abs(ms);
-  const min = Math.floor(abs / 60000);
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  const d = Math.floor(h / 24);
-  if (d > 0) return `${fa(d)} روز و ${fa(h % 24)} ساعت`;
-  if (h > 0) return `${fa(h)} ساعت و ${fa(m)} دقیقه`;
-  return `${fa(m)} دقیقه`;
-}
-function seededRandom(seedStr) {
-  let h = 2166136261;
-  for (let i=0;i<seedStr.length;i++){h ^= seedStr.charCodeAt(i);h = Math.imul(h, 16777619);}
-  return function() {
-    h += 0x6D2B79F5;
-    let t = Math.imul(h ^ (h >>> 15), 1 | h);
-    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function shuffleWithRand(arr, rand) {
-  const a = [...arr];
-  for (let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
+const FA = "۰۱۲۳۴۵۶۷۸۹";
+const fa = n => String(n).replace(/\d/g, d => FA[+d]);
+const norm = s => String(s).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫،]/g,'.').replace(/\s+/g,'').toLowerCase();
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec = s => { try { let c=String(s||"").trim(); const m=c.match(/[TR]-[A-Za-z0-9\-_]+/); if(m)c=m[0]; c=c.replace(/^[TR]-/,'').replace(/-/g,'+').replace(/_/g,'/'); return JSON.parse(decodeURIComponent(escape(atob(c+"=".repeat((4-c.length%4)%4))))); } catch { return null; } };
+const fmtT = ts => { try { return ts ? new Date(ts).toLocaleString('fa-IR') : "-"; } catch { return "-"; } };
+const dur = ms => { const m=Math.floor(Math.abs(ms)/60000), h=Math.floor(m/60), d=Math.floor(h/24); return d>0?`${fa(d)} روز و ${fa(h%24)} ساعت`:h>0?`${fa(h)} ساعت و ${fa(m%60)} دقیقه`:`${fa(m)} دقیقه`; };
+const copyEl = id => { const el=document.getElementById(id); if(!el)return; navigator.clipboard?.writeText(el.textContent).then(()=>alert("کپی شد ✅")).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);alert("Ctrl+C بزنید");}); };
 
-// ================== برنامه درسی (کتاب ← فصل ← درس) ==================
+const store = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}} };
+let adminProfile = store.get("ty_admin", null);
+let classes = store.get("ty_classes", []);
+let selectedClassId = null;
+let teacherProfile = store.get("ty_teacher", null);
+let classResults = store.get("ty_results", []);
+let tasksStore = store.get("ty_tasks", []);
+
+const EITAA_GROUPS = [
+  {id:"g1", name:"گروه کلاس چهارم الف - مدرسه شهید بهشتی", members:[{name:"زهرا محمدی",eitaaId:"@zahra_m"},{name:"علی رضایی",eitaaId:"@ali_r"},{name:"فاطمه کریمی",eitaaId:"@fateme_k"},{name:"حسین قاسمی",eitaaId:"@hossein_q"}]},
+  {id:"g2", name:"گروه کلاس پنجم ب - مدرسه شهید بهشتی", members:[{name:"محمد حسینی",eitaaId:"@m_hosseini"},{name:"سارا نوری",eitaaId:"@sara_n"},{name:"امیر احمدی",eitaaId:"@amir_a"}]}
+];
+
+// کتاب‌های درسی
 const CURRICULUM = {
   4: {
-    "ریاضی چهارم": {
-      "فصل ۱: اعداد و الگوها": ["ارزش مکانی و عددنویسی","الگوهای عددی","تقریب و مقایسه","ضرب و تقسیم ذهنی","محاسبات چندمرحله‌ای"],
-      "فصل ۲: کسرها": ["مفهوم کسر","کسرهای مساوی","مقایسه کسرها","جمع کسرها","تفریق کسرها"],
-      "فصل ۳: ضرب و تقسیم": ["ضرب یک‌رقمی","ضرب دورقمی","تقسیم بر یک‌رقمی","تقسیم با باقی‌مانده","مسائل ضرب و تقسیم"],
-      "فصل ۴: هندسه و اندازه‌گیری": ["محیط مربع و مستطیل","مساحت مربع و مستطیل","زاویه و انواع آن","انواع مثلث","تقارن"],
-      "فصل ۵: اعشار": ["مفهوم اعشار","کسر و اعشار","جمع اعشار","تفریق اعشار","مقایسه اعشار"],
-      "فصل ۶: آمار و احتمال": ["نمودار میله‌ای","جدول داده‌ها","میانگین","مد و بیشترین/کمترین","احتمال ساده"],
-      "فصل ۷: کسر و درصد کاربردی": ["کسر از عدد","درصد ساده","نسبت و تناسب","پول و خرید","مسائل ترکیبی"],
-      "فصل ۸: الگوها و روابط": ["الگوی افزایشی","الگوی کاهشی","الگوی ضربی","ماشین ورودی-خروجی","مسائل الگو"],
-      "فصل ۹: شکل‌های هندسی": ["مربع و مستطیل","مثلث و محیط","دایره و شعاع","محیط ترکیبی","مساحت ترکیبی"],
-      "فصل ۱۰: مرور و مسائل ترکیبی": ["مرور اعداد و الگو","مرور کسر و اعشار","مرور ضرب و تقسیم","مرور هندسه","مسائل چندمرحله‌ای"]
-    },
-    "علوم چهارم": {
-      "فصل ۱: روش علمی": ["مشاهده و فرضیه","آزمایش و نتیجه‌گیری","ابزارهای اندازه‌گیری","ایمنی در آزمایش","گزارش علمی"],
-      "فصل ۲: مخلوط‌ها": ["مخلوط و ماده خالص","محلول‌ها","جداسازی با آهنربا","تبخیر و صاف کردن","مخلوط در زندگی"],
-      "فصل ۳: انرژی": ["منابع انرژی","تجدیدپذیر و تجدیدناپذیر","تبدیل انرژی","انرژی حرکتی و پتانسیل","صرفه‌جویی انرژی"],
-      "فصل ۴: الکتریسیته": ["مدار الکتریکی","رسانا و نارسانا","باتری و لامپ","کلید در مدار","ایمنی برق"],
-      "فصل ۵: گرما": ["انتقال گرما","دما و دماسنج","تغییر حالت‌ها","انبساط و انقباض","گرما در زندگی"],
-      "فصل ۶: سنگ‌ها": ["سنگ آذرین","سنگ رسوبی","سنگ دگرگونی","کاربرد سنگ‌ها","چرخه سنگ"],
-      "فصل ۷: آهنربا": ["قطب‌های آهنربا","جذب و دفع","آهنربا در زندگی","قطب‌نما","مواد مغناطیسی"],
-      "فصل ۸: نجوم": ["خورشید و زمین","ماه و چرخش","سیاره‌ها","ستاره‌ها","روز و شب"],
-      "فصل ۹: گیاهان": ["رشد گیاه","ریشه و ساقه","برگ و فتوسنتز","دانه و جوانه‌زنی","گیاهان در محیط"],
-      "فصل ۱۰: مرور علوم": ["مرور روش علمی و مخلوط","مرور انرژی و برق","مرور گرما و سنگ","مرور آهنربا و نجوم","آزمون جامع"]
-    },
-    "فارسی چهارم": {
-      "فصل ۱: واژگان": ["مترادف","متضاد","هم‌خانواده","واژگان درس","کلمات هم‌آوا"],
-      "فصل ۲: دستور زبان": ["نهاد و فعل","مفعول و متمم","جمله و انواع آن","صفت و قید","زمان فعل"],
-      "فصل ۳: املا و نگارش": ["املای کلمات","نشانه‌های نگارشی","درست‌نویسی","نامه‌نویسی","جمله‌سازی"],
-      "فصل ۴: درک متن": ["درک معنای جمله","درک متن کوتاه","معنی شعر","آرایه تشبیه","ضرب‌المثل"],
-      "فصل ۵: جمع و مفرد": ["جمع‌های رایج","مفرد و جمع","کاربرد واژه","واژه‌سازی","ترکیب‌ها"],
-      "فصل ۶: خواندن": ["تلفظ درست","وقف و آهنگ","خواندن شعر","خواندن متن","خلاصه‌نویسی"],
-      "فصل ۷: نوشتن خلاق": ["توصیف","داستان‌نویسی","پاراگراف","انشا کوتاه","بازنویسی"],
-      "فصل ۸: فرهنگ و ادب": ["ادب و احترام","مثل‌ها","شعر کودکانه","داستان اخلاقی","واژه‌های فرهنگی"],
-      "فصل ۹: مرور واژگان": ["مرور مترادف/متضاد","مرور جمع/مفرد","مرور جمله‌سازی","مرور املا","مرور درک متن"],
-      "فصل ۱۰: آزمون جامع": ["آزمون واژگان","آزمون دستور","آزمون املا","آزمون درک متن","آزمون نگارش"]
-    },
-    "مطالعات اجتماعی چهارم": {
-      "فصل ۱: خانواده و محله": ["خانواده من","محله ما","همسایگی","مدرسه ما","همکاری"],
-      "فصل ۲: شهر و روستا": ["زندگی شهری","زندگی روستایی","خدمات شهری","مشاغل","حمل‌ونقل"],
-      "فصل ۳: نقشه و مکان": ["جهت‌ها","نقشه ساده","نمادها","مکان‌یابی","فاصله"],
-      "فصل ۴: ایران و همسایگان": ["موقعیت ایران","همسایگان","مرزها","شهرهای مهم","نقشه ایران"],
-      "فصل ۵: تاریخ ایران": ["ایران باستان","دوران اسلامی","شاهنامه","آثار تاریخی","تاریخ محلی"],
-      "فصل ۶: منابع و محیط": ["آب","خاک","هوا","گیاهان و جانوران","حفاظت"],
-      "فصل ۷: حقوق و مسئولیت": ["حقوق کودک","مسئولیت","قانون","احترام","همدلی"],
-      "فصل ۸: اقتصاد ساده": ["تولید","مصرف","پس‌انداز","خرید و فروش","مشاغل محلی"],
-      "فصل ۹: فرهنگ و آداب": ["جشن‌ها","آداب مهمانی","لباس محلی","غذاهای محلی","زبان و گویش"],
-      "فصل ۱۰: مرور و پروژه": ["مرور فصل‌ها","پروژه محله","پروژه نقشه","پروژه تاریخ","آزمون جامع"]
-    },
-    "هدیه‌های آسمان چهارم": {
-      "فصل ۱: خداشناسی": ["نعمت‌های خدا","شکرگزاری","آفرینش","نماز","دعا"],
-      "فصل ۲: پیامبران": ["پیامبران الهی","حضرت محمد(ص)","اخلاق پیامبر","داستان پیامبران","رسالت"],
-      "فصل ۳: اخلاق": ["راستگویی","امانت‌داری","مهربانی","احترام به والدین","کمک به دیگران"],
-      "فصل ۴: عبادت": ["نماز","وضو","اذان","مسجد","روزه"],
-      "فصل ۵: قرآن": ["آشنایی با قرآن","سوره‌های کوتاه","قرائت","معنی سوره","آداب قرآن"],
-      "فصل ۶: امامان": ["امامان معصوم","محبت اهل‌بیت","سیره امامان","مناسبت‌ها","زیارت"],
-      "فصل ۷: زندگی اخلاقی": ["صداقت","گذشت","صبر","وفای به عهد","احترام"],
-      "فصل ۸: مناسبت‌ها": ["نوروز","عید فطر","عید قربان","مبعث","نیمه شعبان"],
-      "فصل ۹: محیط و مسئولیت": ["پاکیزگی","حفاظت از طبیعت","کمک به همسایه","نظم","مسئولیت‌پذیری"],
-      "فصل ۱۰: مرور": ["مرور درس‌ها","آزمون مفاهیم","داستان اخلاقی","سوره‌خوانی","جمع‌بندی"]
-    }
+    "ریاضی چهارم": {"فصل ۱: اعداد و الگوها":["ارزش مکانی","الگوهای عددی","تقریب","ضرب و تقسیم ذهنی","مسائل عددی"],"فصل ۲: کسرها":["مفهوم کسر","کسر مساوی","مقایسه کسرها","جمع کسرها","تفریق کسرها"],"فصل ۳: ضرب و تقسیم":["ضرب یک‌رقمی","ضرب دورقمی","تقسیم بر یک‌رقمی","تقسیم با باقی‌مانده","مسائل"],"فصل ۴: هندسه":["محیط مستطیل","مساحت مستطیل","زاویه","مثلث","تقارن"],"فصل ۵: اعشار":["مفهوم اعشار","کسر و اعشار","جمع اعشار","تفریق اعشار","مقایسه اعشار"],"فصل ۶: آمار و احتمال":["نمودار","جدول داده","میانگین","مد","احتمال"]},
+    "علوم چهارم": {"فصل ۱: روش علمی":["مشاهده","فرضیه","آزمایش","نتیجه‌گیری","ابزار"],"فصل ۲: مخلوط‌ها":["مخلوط","محلول","جداسازی با آهنربا","تبخیر","مخلوط در زندگی"],"فصل ۳: انرژی":["منابع انرژی","تجدیدپذیر","تبدیل انرژی","جنبشی","صرفه‌جویی"],"فصل ۴: الکتریسیته":["مدار","رسانا","باتری","کلید","ایمنی برق"],"فصل ۵: گرما":["انتقال گرما","دما","تغییر حالت","انبساط","گرما در زندگی"],"فصل ۶: سنگ و آهنربا":["سنگ آذرین","سنگ رسوبی","سنگ دگرگونی","قطب آهنربا","فسیل"]},
+    "فارسی چهارم": {"فصل ۱: واژگان":["مترادف","متضاد","هم‌خانواده","واژگان درس","هم‌آوا"],"فصل ۲: دستور":["نهاد و فعل","مفعول","جمله","صفت و قید","زمان فعل"],"فصل ۳: املا و نگارش":["املای کلمات","نشانه‌ها","درست‌نویسی","نامه‌نویسی","جمله‌سازی"],"فصل ۴: درک متن":["درک جمله","درک متن","معنی شعر","تشبیه","ضرب‌المثل"],"فصل ۵: جمع و مفرد":["جمع‌ها","مفرد و جمع","واژه‌سازی","ترکیب","کاربرد واژه"]}
   },
   5: {
-    "ریاضی پنجم": {
-      "فصل ۱: عددنویسی و الگوها": ["ارزش مکانی اعداد بزرگ","الگوهای عددی","تقریب اعداد بزرگ","ضرب و تقسیم ذهنی","مسائل عددی"],
-      "فصل ۲: کسر": ["ضرب کسر","تقسیم کسر","جمع و تفریق کسر","ساده‌کردن کسر","کسر از عدد"],
-      "فصل ۳: نسبت، تناسب و درصد": ["نسبت","تناسب","درصد","مسائل درصد","کاربرد نسبت"],
-      "فصل ۴: هندسه": ["تقارن","زاویه‌ها","انواع مثلث","محیط و مساحت","شکل‌های ترکیبی"],
-      "فصل ۵: اعشار و حجم": ["جمع و تفریق اعشار","ضرب اعشار","تقسیم اعشار","حجم مکعب","حجم مکعب مستطیل"],
-      "فصل ۶: آمار و احتمال": ["نمودارها","میانگین","مد و میانه ساده","احتمال","تحلیل داده"],
-      "فصل ۷: اندازه‌گیری": ["واحدهای طول","واحدهای سطح","واحدهای حجم","تبدیل واحد","مسائل اندازه‌گیری"],
-      "فصل ۸: الگو و رابطه": ["الگوی ضربی","ماشین ورودی-خروجی","رابطه بین اعداد","الگوی شکلی","مسائل الگو"],
-      "فصل ۹: دایره و شکل‌ها": ["شعاع و قطر","محیط دایره","مساحت دایره ساده","زاویه‌های مرکزی","شکل‌های مرکب"],
-      "فصل ۱۰: مرور و مسائل ترکیبی": ["مرور کسر و اعشار","مرور نسبت و درصد","مرور هندسه","مسائل چندمرحله‌ای","آزمون جامع"]
-    },
-    "علوم پنجم": {
-      "فصل ۱: روش علمی": ["مشاهده","فرضیه","آزمایش","نتیجه‌گیری","ابزار دقیق"],
-      "فصل ۲: تغییرات مواد": ["تغییر فیزیکی","تغییر شیمیایی","زنگ زدن","سوختن","تشخیص تغییر"],
-      "فصل ۳: نور": ["بازتاب نور","شکست نور","عدسی محدب","عدسی مقعر","آینه‌ها"],
-      "فصل ۴: زمین و فسیل": ["فسیل","لایه‌های زمین","تاریخ زمین","دوره‌های زمین‌شناسی","سنگ‌های رسوبی"],
-      "فصل ۵: بدن انسان": ["اسکلت","ماهیچه‌ها","مفصل‌ها","قلب و گردش خون","دستگاه عصبی"],
-      "فصل ۶: حواس و مغز": ["بینایی","شنوایی","لامسه","چشایی و بویایی","مغز و نخاع"],
-      "فصل ۷: ماشین‌های ساده": ["اهرم","قرقره","سطح شیب‌دار","گوه و پیچ","چرخ و محور"],
-      "فصل ۸: نیرو و حرکت": ["نیرو","اصطکاک","وزن","فشار","تعادل"],
-      "فصل ۹: خاک و گیاهان": ["تشکیل خاک","هوموس","فرسایش خاک","رشد گیاه","فتوسنتز"],
-      "فصل ۱۰: مرور علوم پنجم": ["مرور تغییرات مواد","مرور نور و زمین","مرور بدن و حواس","مرور ماشین‌ها و نیرو","آزمون جامع"]
-    },
-    "فارسی پنجم": {
-      "فصل ۱: واژگان": ["مترادف","متضاد","واژگان","هم‌خانواده","کلمات هم‌آوا"],
-      "فصل ۲: دستور زبان": ["نهاد و فعل","مفعول و متمم","صفت و قید","انواع جمله","زمان‌های فعل"],
-      "فصل ۳: املا و نگارش": ["املای کلمات","نشانه‌های نگارشی","نامه‌نویسی","جمله‌سازی","پاراگراف"],
-      "فصل ۴: درک متن و شعر": ["درک متن","معنی شعر","آرایه تشبیه","ضرب‌المثل","درک واژه در جمله"],
-      "فصل ۵: نگارش خلاق": ["توصیف مکان","داستان‌نویسی","انشا","خلاصه‌نویسی","بازنویسی"],
-      "فصل ۶: جمع و مفرد": ["جمع‌ها","مفرد و جمع","واژه‌سازی","ترکیب‌ها","کاربرد واژه"],
-      "فصل ۷: خواندن": ["روان‌خوانی","آهنگ جمله","خواندن شعر","درک داستان","درک متن اطلاعاتی"],
-      "فصل ۸: فرهنگ و ادب": ["ادب و احترام","مثل‌ها","شعر آموزشی","داستان اخلاقی","واژه‌های فرهنگی"],
-      "فصل ۹: مرور واژگان و دستور": ["مرور واژگان","مرور دستور","مرور املا","مرور درک متن","مرور نگارش"],
-      "فصل ۱۰: آزمون جامع": ["آزمون واژگان","آزمون دستور","آزمون املا","آزمون درک متن","آزمون نگارش"]
-    },
-    "مطالعات اجتماعی پنجم": {
-      "فصل ۱: انسان و محیط": ["زیستگاه","مهاجرت","تغییر محیط","منابع طبیعی","پایداری"],
-      "فصل ۲: جمعیت و شهرنشینی": ["رشد جمعیت","شهرنشینی","روستا","خدمات","مهاجرت شهری"],
-      "فصل ۳: جغرافیای ایران": ["ناهمواری‌ها","اقلیم","رودها","دریاها","مناطق ایران"],
-      "فصل ۴: اقتصاد و تولید": ["کشاورزی","صنعت","خدمات","بازار","صادرات"],
-      "فصل ۵: تاریخ ایران": ["تمدن‌های باستانی","اشکانیان و ساسانیان","ورود اسلام","صفویه","قاجار"],
-      "فصل ۶: فرهنگ و تمدن": ["میراث فرهنگی","صنایع دستی","زبان و ادبیات","جشن‌ها","موسیقی محلی"],
-      "فصل ۷: حقوق و قانون": ["حقوق شهروندی","قانون","مسئولیت اجتماعی","نهادها","دادگستری"],
-      "فصل ۸: ارتباطات": ["رسانه‌ها","ارتباطات","فناوری","اطلاعات","امنیت اطلاعات"],
-      "فصل ۹: جهان و همسایگان": ["همسایگان ایران","جهان اسلام","سازمان‌ها","گردشگری","تجارت"],
-      "فصل ۱۰: مرور و پروژه": ["مرور فصل‌ها","پروژه ملی","پروژه زیست‌محیطی","پروژه اقتصادی","آزمون جامع"]
-    },
-    "هدیه‌های آسمان پنجم": {
-      "فصل ۱: خداشناسی": ["توحید","نعمت‌های خدا","شکر","آفرینش","دعا"],
-      "فصل ۲: نبوت": ["پیامبران","حضرت محمد(ص)","قرآن","اخلاق نبوی","رسالت"],
-      "فصل ۳: امامت": ["امامان","محبت اهل‌بیت","سیره امامان","زیارت","مناسبت‌ها"],
-      "فصل ۴: اخلاق اسلامی": ["راستی","امانت","عدالت","گذشت","احترام"],
-      "فصل ۵: عبادات": ["نماز","روزه","حج","زکات","مسجد"],
-      "فصل ۶: قرآن": ["سوره‌ها","قرائت","معنی آیات","تدبر","آداب"],
-      "فصل ۷: زندگی و مسئولیت": ["صداقت","صبر","همدلی","مسئولیت","نظم"],
-      "فصل ۸: مناسبت‌های دینی": ["مبعث","نیمه شعبان","عید فطر","عید قربان","غدیر"],
-      "فصل ۹: محیط و جامعه": ["پاکیزگی","حفاظت طبیعت","کمک به دیگران","همسایگی","خیرخواهی"],
-      "فصل ۱۰: مرور": ["مرور مفاهیم","آزمون","داستان اخلاقی","سوره‌خوانی","جمع‌بندی"]
-    }
+    "ریاضی پنجم": {"فصل ۱: عددنویسی":["ارزش مکانی بزرگ","الگو","تقریب","ضرب ذهنی","مسائل عددی"],"فصل ۲: کسر":["ضرب کسر","تقسیم کسر","جمع و تفریق کسر","ساده‌کردن","کسر از عدد"],"فصل ۳: نسبت و درصد":["نسبت","تناسب","درصد","مسائل درصد","کاربرد نسبت"],"فصل ۴: هندسه":["تقارن","زاویه","مثلث","محیط و مساحت","شکل ترکیبی"],"فصل ۵: اعشار و حجم":["جمع و تفریق اعشار","ضرب اعشار","تقسیم اعشار","حجم مکعب","حجم مکعب مستطیل"]},
+    "علوم پنجم": {"فصل ۱: روش علمی":["مشاهده","فرضیه","آزمایش","نتیجه‌گیری","ابزار"],"فصل ۲: تغییرات مواد":["تغییر فیزیکی","تغییر شیمیایی","زنگ زدن","سوختن","تشخیص"],"فصل ۳: نور":["بازتاب","شکست","عدسی محدب","عدسی مقعر","آینه"],"فصل ۴: زمین و فسیل":["فسیل","لایه‌ها","تاریخ زمین","دوره‌ها","رسوبی"],"فصل ۵: بدن انسان":["اسکلت","ماهیچه","مفصل","قلب","دستگاه عصبی"],"فصل ۶: ماشین‌ها و نیرو":["اهرم","قرقره","سطح شیب‌دار","نیرو","اصطکاک"]},
+    "فارسی پنجم": {"فصل ۱: واژگان":["مترادف","متضاد","واژگان","هم‌خانواده","هم‌آوا"],"فصل ۲: دستور":["نهاد و فعل","مفعول","صفت و قید","انواع جمله","زمان فعل"],"فصل ۳: املا و نگارش":["املا","نشانه‌ها","نامه‌نویسی","جمله‌سازی","پاراگراف"],"فصل ۴: درک متن و شعر":["درک متن","معنی شعر","تشبیه","ضرب‌المثل","واژه در جمله"],"فصل ۵: نگارش خلاق":["توصیف","داستان‌نویسی","انشا","خلاصه‌نویسی","بازنویسی"]}
   }
 };
 
-// ================== تولید ۵۰ سؤال برای هر درس ==================
-const questionCache = {};
-
-function getLessonQuestions(grade, book, chapter, lesson) {
+const qCache = {};
+function getQs(grade, book, chapter, lesson) {
   const key = `${grade}|${book}|${chapter}|${lesson}`;
-  if (questionCache[key]) return questionCache[key];
-  const rand = seededRandom(key);
-  const isMath = book.includes("ریاضی");
-  const isSci = book.includes("علوم");
-  const isPersian = book.includes("فارسی");
-  const isSocial = book.includes("مطالعات");
-  const isHedieh = book.includes("هدیه");
+  if (qCache[key]) return qCache[key];
   const qs = [];
-  const L = chapter + " " + lesson;
-
-  // Pool for non-math
-  const sciFacts = [
-    ["مشاهده","استفاده از حواس",["حدس زدن","نقاشی"],"روش علمی با مشاهده شروع می‌شود"],
-    ["فرضیه","حدس قابل آزمایش",["نتیجه قطعی","مشاهده"],"فرضیه آزمایش می‌شود"],
-    ["آزمایش","برای بررسی فرضیه",["برای تزیین","بدون داده"],"آزمایش فرضیه را می‌سنجد"],
-    ["مخلوط","از دو یا چند ماده",["فقط یک ماده","همیشه فلز"],"مخلوط چند ماده دارد"],
-    ["محلول","مخلوط یکنواخت",["ناخالصی","ماده خالص"],"محلول همگن است"],
-    ["آهنربا","آهن را جذب می‌کند",["مس را","طلا را"],"آهنربا آهن را جذب می‌کند"],
-    ["تبخیر","جدا کردن نمک از آب",["آهنربا","صاف کردن"],"با تبخیر نمک می‌ماند"],
-    ["خورشید","منبع اصلی انرژی زمین",["ماه","باد"],"خورشید منبع اصلی است"],
-    ["انرژی تجدیدپذیر","خورشید و باد",["نفت","گاز"],"خورشید تجدیدپذیر است"],
-    ["انرژی جنبشی","انرژی حرکت",["انرژی ذخیره‌شده","نور"],"جنبشی انرژی حرکت است"],
-    ["مدار بسته","جریان برقرار است",["جریان قطع است","لامپ خاموش"],"در مدار بسته جریان دارد"],
-    ["کلید","قطع و وصل جریان",["لامپ","باتری"],"کلید جریان را کنترل می‌کند"],
-    ["مس","رسانای برق",["پلاستیک","چوب"],"مس رساناست"],
-    ["پلاستیک","نارسانای برق",["مس","آهن"],"پلاستیک نارساناست"],
-    ["گرما","از گرم به سرد منتقل می‌شود",["سرد به گرم","همیشه یکسان"],"انتقال گرما از گرم به سرد"],
-    ["ذوب","جامد به مایع",["مایع به بخار","بخار به مایع"],"ذوب جامد به مایع است"],
-    ["تبخیر","مایع به بخار",["جامد به مایع","بخار به مایع"],"تبخیر مایع به بخار است"],
-    ["میعان","بخار به مایع",["ذوب","انجماد"],"میعان بخار به مایع است"],
-    ["سنگ آذرین","از ماگما",["از ماسه","از آهک"],"سنگ آذرین از ماگما"],
-    ["سنگ رسوبی","ماسه‌سنگ و آهک",["مرمر","گرانیت"],"رسوبی‌ها لایه‌لایه‌اند"],
-    ["سنگ دگرگونی","مرمر",["ماسه‌سنگ","گرانیت"],"مرمر دگرگون است"],
-    ["فسیل","در سنگ‌های رسوبی",["آذرین","دگرگونی"],"فسیل در رسوبی‌هاست"],
-    ["قطب هم‌نام","دفع",["جذب","بی‌اثر"],"هم‌نام‌ها دفع می‌شوند"],
-    ["قطب ناهم‌نام","جذب",["دفع","بی‌اثر"],"ناهم‌نام‌ها جذب می‌شوند"],
-    ["بازتاب نور","در آینه",["در عدسی","در منشور"],"آینه بازتاب می‌دهد"],
-    ["عدسی محدب","همگرا",["واگرا","بی‌اثر"],"محدب همگراست"],
-    ["عدسی مقعر","واگرا",["همگرا","بازتاب"],"مقعر واگراست"],
-    ["اسکلت","از استخوان‌ها",["از ماهیچه","از پوست"],"استخوان‌ها اسکلت می‌سازند"],
-    ["ماهیچه","حرکت",["گوارش","تنفس"],"ماهیچه حرکت می‌دهد"],
-    ["مفصل","اتصال استخوان‌ها",["اتصال ماهیچه به پوست","نوع استخوان"],"مفصل محل اتصال استخوان‌ها"],
-    ["قلب","ماهیچه قلبی",["اسکلتی","صاف"],"قلب ماهیچه قلبی دارد"],
-    ["چشم","بینایی",["شنوایی","چشایی"],"چشم بینایی دارد"],
-    ["گوش","شنوایی",["بینایی","بویایی"],"گوش شنوایی دارد"],
-    ["پوست","لامسه",["چشایی","بینایی"],"پوست لامسه دارد"],
-    ["اهرم","الاکلنگ",["پیچ","چرخ"],"الاکلنگ اهرم است"],
-    ["قرقره","تغییر جهت نیرو",["تولید انرژی","گرما"],"قرقره جهت نیرو را عوض می‌کند"],
-    ["نیرو","هل دادن یا کشیدن",["انرژی","ماده"],"نیرو هل دادن یا کشیدن است"],
-    ["اصطکاک","مقاومت در حرکت",["افزایش سرعت","تولید نور"],"اصطکاک مقاومت است"],
-    ["وزن","جاذبه زمین",["مغناطیس","الکتریکی"],"وزن نیروی جاذبه است"],
-    ["خاک","مواد آلی و معدنی",["فقط آب","فقط سنگ"],"خاک ترکیب آلی و معدنی دارد"],
-    ["هوموس","بخش آلی خاک",["سنگ آذرین","پلاستیک"],"هوموس مواد آلی دارد"],
-    ["فتوسنتز","در برگ‌ها",["در ریشه","در گل"],"فتوسنتز در برگ انجام می‌شود"]
-  ];
-  const persianFacts = [
-    ["مترادف شاد","خوشحال",["غمگین","خسته"]],
-    ["متضاد غمگین","شاد",["خوشحال","خسته"]],
-    ["مترادف زیبا","قشنگ",["زشت","بزرگ"]],
-    ["مترادف تلاش","کوشش",["تنبلی","بازی"]],
-    ["متضاد بزرگ","کوچک",["بلند","زیاد"]],
-    ["متضاد روز","شب",["صبح","ظهر"]],
-    ["متضاد آسان","سخت",["راحت","کوتاه"]],
-    ["متضاد سرد","گرم",["یخ","خنک"]],
-    ["مترادف سخن","گفتار",["سکوت","صدا"]],
-    ["مترادف سپاس","تشکر",["ناسپاسی","خشم"]],
-    ["مترادف شجاع","دلیر",["ترسو","تنبل"]],
-    ["متضاد آزادی","اسارت",["رهایی","آسانی"]],
-    ["متضاد سخاوت","بخل",["بخشندگی","مهربانی"]],
-    ["جمع کتاب","کتاب‌ها",["کتابی","کتابچه"]],
-    ["جمع درخت","درختان",["درختی","درختچه"]],
-    ["جمع گل","گل‌ها",["گلی","گلستان"]],
-    ["جمع مادر","مادران",["مادری","مادرانه"]],
-    ["جمع دانش‌آموز","دانش‌آموزان",["دانش‌آموزی","دانش"]],
-    ["جمع کودک","کودکان",["کودکی","کودکانه"]],
-    ["نهاد","کسی که درباره‌اش خبر می‌دهیم",["مفعول","صفت"]],
-    ["فعل","کار یا حالت را نشان می‌دهد",["نهاد","قید"]],
-    ["مفعول","چیزی که فعل روی آن انجام می‌شود",["نهاد","صفت"]],
-    ["صفت","ویژگی اسم را می‌گوید",["قید","فعل"]],
-    ["قید زمان","دیروز",["زیبا","کتاب"]],
-    ["فعل ماضی","گذشته",["حال","آینده"]],
-    ["فعل مضارع","حال و آینده",["گذشته","دیروز"]],
-    ["علامت سؤال","پایان جمله پرسشی",["پایان خبری","پایان تعجبی"]],
-    ["علامت تعجب","پایان جمله تعجبی",["پایان پرسشی","پایان خبری"]],
-    ["نقطه","پایان جمله خبری",["پایان پرسشی","پایان تعجبی"]],
-    ["چشم خواب‌آلود","چشم خسته",["چشم باز","چشم قرمز"]],
-    ["دل دریایی","دل بزرگ و مهربان",["دل کوچک","دل سنگ"]],
-    ["دست سخاوتمند","دست بخشنده",["دست قوی","دست کوچک"]],
-    ["راز","چیز پنهان",["چیز آشکار","خبر"]],
-    ["وطن","سرزمین خودمان",["سرزمین بیگانه","مهمان"]],
-    ["تشبیه","مانند کردن دو چیز",["مخالف آوردن","سؤال کردن"]],
-    ["توانا بود هر که دانا بود","دانایی توانایی می‌آورد",["توانایی از دانایی جداست","دانا ضعیف است"]],
-    ["روزی روزگاری","شروع داستان",["پایان داستان","نتیجه‌گیری"]],
-    ["کتاب دوست ماست","کتاب مفید است",["کتاب بی‌فایده است","کتاب سخت است"]],
-    ["هوا ابری است","آسمان پوشیده از ابر",["آفتابی است","باران نمی‌بارد"]],
-    ["خوشحال","خوش هال",["خوشحل","خوش‌حال"]],
-    ["ذوق","زوق",["زوغ","ذق"]],
-    ["مغز","مگز",["مغذ","مگز"]],
-    ["صبح","صبح",["صبح","صبح"]]
-  ];
-  const socialFacts = [
-    ["خانواده","اولین نهاد اجتماعی",["مدرسه","شهرداری"]],
-    ["محله","محل زندگی",["استان","کشور"]],
-    ["نقشه","نمایش مکان‌ها",["نوعی کتاب","نوعی وسیله نقلیه"]],
-    ["شمال","روی نقشه بالا",["پایین","چپ"]],
-    ["جنوب","پایین نقشه",["بالا","راست"]],
-    ["پایتخت ایران","تهران",["اصفهان","شیراز"]],
-    ["همسایه شمالی","ترکمنستان",["عراق","افغانستان"]],
-    ["دریای شمال ایران","خزر",["خلیج فارس","عمان"]],
-    ["حقوق کودک","تحصیل و بازی",["کار اجباری","بی‌آموزی"]],
-    ["مسئولیت","انجام وظیفه",["بی‌تفاوتی","فرار از کار"]],
-    ["تولید","ساخت کالا",["مصرف","فروش"]],
-    ["مصرف","استفاده از کالا",["تولید","توزیع"]],
-    ["پس‌انداز","نگه داشتن پول",["خرج همه پول","قرض"]],
-    ["نوروز","جشن آغاز بهار",["جشن پاییز","جشن زمستان"]],
-    ["میراث فرهنگی","آثار تاریخی",["زباله","کالای مصرفی"]],
-    ["رسانه","انتقال اطلاعات",["تولید غذا","ساخت خانه"]],
-    ["قانون","نظم جامعه",["بی‌نظمی","ممانعت از حقوق"]],
-    ["محیط زیست","طبیعت اطراف ما",["ساختمان","بازار"]],
-    ["آب","منبع حیاتی",["فلز","پلاستیک"]],
-    ["کشاورزی","تولید محصول",["خدمات","صنعت"]],
-    ["صنعت","تولید در کارخانه",["کشاورزی","مدرسه"]],
-    ["صادرات","فروش به کشور دیگر",["خرید از خارج","مصرف داخلی"]],
-    ["مهاجرت","جابه‌جایی جمعیت",["ماندن همیشگی","تولید"]],
-    ["جمعیت","تعداد افراد",["مساحت","ارتفاع"]],
-    ["پایتخت","مرکز حکومت",["روستا","بندر"]],
-    ["تاریخ","گذشته انسان",["آینده","جغرافیا"]],
-    ["تمدن","فرهنگ و شهرنشینی",["بی‌فرهنگی","کوچ‌نشینی"]],
-    ["صفویه","دوره تاریخی ایران",["دوره معاصر","پیش از تاریخ"]],
-    ["قاجار","دوره تاریخی ایران",["صفویه","امروز"]],
-    ["گردشگری","سفر و بازدید",["مهاجرت","تولید"]],
-    ["زبان فارسی","زبان مشترک ایران",["زبان بیگانه","زبان محلی"]],
-    ["قانون اساسی","قانون اصلی کشور",["قانون مدرسه","قانون محله"]],
-    ["شهروند","عضو جامعه",["مهمان","گردشگر"]],
-    ["مدرسه","نهاد آموزش",["بیمارستان","بازار"]],
-    ["بیمارستان","خدمات درمانی",["مدرسه","کارخانه"]],
-    ["حمل‌ونقل","جابه‌جایی",["تولید","مصرف"]],
-    ["راه","ارتباط شهرها",["نقشه","دریا"]],
-    ["پل","عبور از رودخانه",["ساخت خانه","کشاورزی"]],
-    ["هواشناسی","پیش‌بینی هوا",["تاریخ","اقتصاد"]],
-    ["باران","نزولات جوی",["زلزله","آتشفشان"]]
-  ];
-  const hediehFacts = [
-    ["خدا","آفریننده جهان",["مخلوق","فرشته"]],
-    ["شکرگزاری","سپاس از نعمت‌ها",["ناسپاسی","فراموشی"]],
-    ["نماز","عبادت روزانه",["بازی","درس"]],
-    ["وضو","آماده‌سازی نماز",["غذا","خواب"]],
-    ["مسجد","محل عبادت",["بازار","مدرسه"]],
-    ["روزه","عبادت ماه رمضان",["جشن","سفر"]],
-    ["قرآن","کتاب آسمانی مسلمانان",["کتاب داستان","دفتر"]],
-    ["پیامبر","فرستاده خدا",["پادشاه","معلم"]],
-    ["حضرت محمد(ص)","پیامبر اسلام",["پیامبر دیگر","امام"]],
-    ["امامان","جانشینان پیامبر",["پادشاهان","دانشمندان"]],
-    ["راستگویی","اخلاق نیکو",["دروغ","بی‌ادبی"]],
-    ["امانت‌داری","حفظ امانت",["خیانت","فراموشی"]],
-    ["مهربانی","رفتار محبت‌آمیز",["بی‌رحمی","خشم"]],
-    ["احترام به والدین","نیکی به پدر و مادر",["بی‌احترامی","فراموشی"]],
-    ["کمک به دیگران","یاری نیازمندان",["بی‌تفاوتی","خودخواهی"]],
-    ["صداقت","راستی در گفتار و عمل",["دروغ","ریا"]],
-    ["صبر","تحمل سختی",["عجله","بی‌قراری"]],
-    ["گذشت","بخشیدن خطا",["کینه","انتقام"]],
-    ["وفای به عهد","پایبندی به قول",["پیمان‌شکنی","بی‌وفایی"]],
-    ["نظم","ترتیب در کارها",["بی‌نظمی","سردرگمی"]],
-    ["پاکیزگی","تمیزی",["آلودگی","کثیفی"]],
-    ["حفاظت طبیعت","مراقبت از محیط",["تخریب","آلودگی"]],
-    ["نوروز","جشن بهار",["جشن پاییز","جشن زمستان"]],
-    ["عید فطر","جشن پایان رمضان",["جشن بهار","جشن تولد"]],
-    ["عید قربان","مناسبت دینی",["جشن ملی","جشن مدرسه"]],
-    ["مبعث","بعثت پیامبر",["تولد امام","عید فطر"]],
-    ["نیمه شعبان","تولد امام زمان",["عید فطر","نوروز"]],
-    ["غدیر","مناسبت دینی",["جشن ملی","سالگرد"]],
-    ["زیارت","بازدید از مکان مقدس",["گردش","خرید"]],
-    ["دعا","درخواست از خدا",["شکایت","بازی"]],
-    ["آفرینش","خلقت جهان",["ساخت دستی","تخریب"]],
-    ["نعمت","داده خدا",["مشکل","بدهی"]],
-    ["فرشته","مخلوق خدا",["انسان","حیوان"]],
-    ["پیامبران الهی","فرستادگان خدا",["پادشاهان","معلمان"]],
-    ["اخلاق نبوی","رفتار پیامبر",["رفتار ناپسند","بی‌اخلاقی"]],
-    ["محبت اهل‌بیت","دوستی خاندان پیامبر",["دشمنی","بی‌تفاوتی"]],
-    ["سیره","روش زندگی",["کتاب","سفر"]],
-    ["مناسبت","رویداد مهم دینی/ملی",["روز عادی","تعطیل"]],
-    ["همدلی","درک دیگران",["بی‌تفاوتی","خودخواهی"]],
-    ["خیرخواهی","خوب خواستن برای دیگران",["بدخواهی","حسادت"]]
-  ];
-
-  const count = 50;
-  const randPick = arr => arr[Math.floor(rand() * arr.length)];
-
-  for (let i = 0; i < count; i++) {
-    const id = "q" + i + "_" + key.length;
-    const diff = ["آسان","متوسط","متوسط","سخت"][i % 4];
-    const topic = lesson;
-
+  const isMath = book.includes("ریاضی");
+  const seed = [...key].reduce((a,c)=>a+c.charCodeAt(0), 0);
+  for (let i = 0; i < 50; i++) {
+    const diff = ["آسان","متوسط","سخت"][i%3];
     if (isMath) {
-      // ۵۰ سؤال ریاضی متنوع بر اساس مبحث درس
-      let qObj;
-      const varType = i % 10;
-      if (L.includes("ارزش مکانی") || L.includes("عددنویسی") || L.includes("اعداد بزرگ")) {
-        if (varType < 4) {
-          const n = 1000 + Math.floor(rand() * 9000);
-          const places = ["یکان","دهگان","صدگان","هزارگان"];
-          const p = randPick(places);
-          const map = {"یکان":1,"دهگان":10,"صدگان":100,"هزارگان":1000};
-          const d = Math.floor(n / map[p]) % 10;
-          qObj = {id,type:"mcq",diff,topic,q:`ارزش مکانی رقم ${fa(d)} در عدد ${fa(n)} کدام است؟`,options:[p, randPick(places.filter(x=>x!==p)), "دهگان"],answer:0,explain:`رقم ${fa(d)} در جایگاه ${p} است.`};
-          // shuffle options properly:
-          const opts = shuffleWithRand([p, ...places.filter(x=>x!==p).slice(0,2)], rand);
-          qObj.options = opts; qObj.answer = opts.indexOf(p);
-        } else if (varType < 7) {
-          const a = 10 + Math.floor(rand()*90), b = 100 + Math.floor(rand()*900);
-          qObj = {id,type:"short",diff,topic,q:`حاصل ${fa(a*100)} + ${fa(b)} چند است؟`,answers:[String(a*100+b), fa(a*100+b)],explain:"جمع مستقیم"};
-        } else {
-          const n = 1000 + Math.floor(rand()*9000);
-          qObj = {id,type:"desc",diff,topic,q:`عدد ${fa(n)} را به حروف بنویس.`,keywords:["هزار","صد","ده"],sample:`عدد ${fa(n)} به حروف نوشته شود.`,rubric:["نوشتن درست ارزش مکانی‌ها"],explain:"ارزش مکانی را رعایت کن."};
-        }
-      } else if (L.includes("الگو")) {
-        const start = 1 + Math.floor(rand()*12), step = 2 + Math.floor(rand()*7);
-        const seq = [start, start+step, start+2*step, start+3*step];
-        qObj = {id,type:i%3===0?"short":"mcq",diff,topic,q:`در الگوی ${fa(seq[0])}، ${fa(seq[1])}، ${fa(seq[2])}، ${fa(seq[3])} عدد بعدی چیست؟`,answers:[String(start+4*step),fa(start+4*step)],options:[fa(start+4*step),fa(start+4*step+1),fa(start+4*step-1)],answer:0,explain:`هر بار ${fa(step)} اضافه می‌شود.`};
-        if (qObj.type==="mcq"){const correct=fa(start+4*step);const opts=shuffleWithRand([correct,fa(start+4*step+1),fa(start+4*step-1)],rand);qObj.options=opts;qObj.answer=opts.indexOf(correct);}
-      } else if (L.includes("تقریب")) {
-        const n = 123 + Math.floor(rand()*8765), unit = randPick([10,100,1000]);
-        const r = Math.round(n/unit)*unit;
-        const correct = fa(r);
-        const opts = shuffleWithRand([correct, fa(r+unit), fa(r-unit)], rand);
-        qObj = {id,type:"mcq",diff,topic,q:`تقریب ${fa(n)} به نزدیک‌ترین ${unit===10?"دهگان":unit===100?"صدگان":"هزارگان"} کدام است؟`,options:opts,answer:opts.indexOf(correct),explain:"گرد کردن به نزدیک‌ترین مضرب."};
-      } else if (L.includes("کسر") || L.includes("کسری")) {
-        if (varType < 3) {
-          const b = [2,3,4,5,6,8][Math.floor(rand()*6)], a = 1 + Math.floor(rand()*(b-1));
-          const k = 2 + Math.floor(rand()*4);
-          const correct = `${fa(a*k)}/${fa(b*k)}`;
-          const opts = shuffleWithRand([correct, `${fa(a)}/${fa(b*k)}`, `${fa(a*k)}/${fa(b)}`], rand);
-          qObj = {id,type:"mcq",diff,topic,q:`کسر مساوی ${fa(a)}/${fa(b)} با مخرج ${fa(b*k)} کدام است؟`,options:opts,answer:opts.indexOf(correct),explain:"صورت و مخرج در یک عدد ضرب می‌شوند."};
-        } else if (varType < 6) {
-          const b = [4,5,6,8,10][Math.floor(rand()*5)];
-          const a1 = 1+Math.floor(rand()*(b-2)), a2 = 1+Math.floor(rand()*(b-a1-1||1));
-          const num = a1+a2;
-          const correct = num>=b ? "۱" : `${fa(num)}/${fa(b)}`;
-          const opts = shuffleWithRand([correct, `${fa(a1+a2)}/${fa(b*2)}`, `${fa(Math.max(1,num-1))}/${fa(b)}`], rand);
-          qObj = {id,type:"mcq",diff,topic,q:`حاصل ${fa(a1)}/${fa(b)} + ${fa(a2)}/${fa(b)} کدام است؟`,options:opts,answer:opts.indexOf(correct),explain:"مخرج مشترک است و صورت‌ها جمع می‌شوند."};
-        } else {
-          const den = [2,3,4,5][Math.floor(rand()*4)], num = 1+Math.floor(rand()*(den-1)), whole = den*(2+Math.floor(rand()*10));
-          const ans = (whole*num)/den;
-          qObj = {id,type:"short",diff,topic,q:`${fa(num)}/${fa(den)} عدد ${fa(whole)} چند است؟`,answers:[String(ans),fa(ans)],explain:"تقسیم بر مخرج و ضرب در صورت."};
-        }
-      } else if (L.includes("ضرب")) {
-        const a = 11+Math.floor(rand()*40), b = 2+Math.floor(rand()*9);
-        const ans = a*b;
-        const correct = fa(ans);
-        const opts = shuffleWithRand([correct, fa(ans+1+Math.floor(rand()*5)), fa(ans-1-Math.floor(rand()*5))], rand);
-        qObj = {id,type:i%4===0?"short":"mcq",diff,topic,q:`حاصل ${fa(a)} × ${fa(b)} کدام است؟`,options:opts,answer:opts.indexOf(correct),answers:[String(ans),correct],explain:`${fa(a)}×${fa(b)}=${correct}`};
-      } else if (L.includes("تقسیم")) {
-        const b = 2+Math.floor(rand()*8), q0 = 3+Math.floor(rand()*20), a = b*q0;
-        const correct = fa(q0);
-        const opts = shuffleWithRand([correct, fa(q0+1), fa(q0-1)], rand);
-        qObj = {id,type:i%4===0?"short":"mcq",diff,topic,q:`حاصل ${fa(a)} ÷ ${fa(b)} کدام است؟`,options:opts,answer:opts.indexOf(correct),answers:[String(q0),correct],explain:`${fa(a)}÷${fa(b)}=${correct}`};
-      } else if (L.includes("محیط")) {
-        if (L.includes("مربع")) {
-          const s = 3+Math.floor(rand()*12), ans = 4*s, correct = fa(ans);
-          const opts = shuffleWithRand([correct, fa(s*s), fa(ans-2)], rand);
-          qObj = {id,type:"mcq",diff,topic,q:`محیط مربعی با ضلع ${fa(s)} کدام است؟`,options:opts,answer:opts.indexOf(correct),explain:"محیط مربع = ۴×ضلع."};
-        } else if (L.includes("مثلث")) {
-          const a=3+Math.floor(rand()*8), b=4+Math.floor(rand()*8), c=5+Math.floor(rand()*8), ans=a+b+c;
-          qObj = {id,type:"short",diff,topic,q:`محیط مثلثی با اضلاع ${fa(a)}، ${fa(b)} و ${fa(c)} چند است؟`,answers:[String(ans),fa(ans)],explain:"مجموع سه ضلع."};
-        } else {
-          const a=4+Math.floor(rand()*12), b=3+Math.floor(rand()*10), ans=2*(a+b), correct=fa(ans);
-          const opts = shuffleWithRand([correct, fa(a*b), fa(a+b)], rand);
-          qObj = {id,type:"mcq",diff,topic,q:`محیط مستطیلی با طول ${fa(a)} و عرض ${fa(b)} کدام است؟`,options:opts,answer:opts.indexOf(correct),explain:"محیط = ۲×(طول+عرض)."};
-        }
-      } else if (L.includes("مساحت")) {
-        if (L.includes("مربع")) {
-          const s=3+Math.floor(rand()*12), ans=s*s, correct=fa(ans);
-          const opts = shuffleWithRand([correct, fa(4*s), fa(ans-s)], rand);
-          qObj = {id,type:"mcq",diff,topic,q:`مساحت مربعی با ضلع ${fa(s)} کدام است؟`,options:opts,answer:opts.indexOf(correct),explain:"ضلع×ضلع."};
-        } else if (L.includes("مثلث")) {
-          const base=[4,6,8,10,12][Math.floor(rand()*5)], h=[2,3,4,5,6][Math.floor(rand()*5)], ans=(base*h)/2;
-          qObj = {id,type:"short",diff,topic,q:`مساحت مثلثی با قاعده ${fa(base)} و ارتفاع ${fa(h)} چند است؟`,answers:[String(ans),fa(ans)],explain:"(قاعده×ارتفاع)÷۲."};
-        } else {
-          const a=4+Math.floor(rand()*12), b=3+Math.floor(rand()*10), ans=a*b, correct=fa(ans);
-          const opts = shuffleWithRand([correct, fa(2*(a+b)), fa(ans-a)], rand);
-          qObj = {id,type:"mcq",diff,topic,q:`مساحت مستطیل ${fa(a)}×${fa(b)} کدام است؟`,options:opts,answer:opts.indexOf(correct),explain:"طول×عرض."};
-        }
-      } else if (L.includes("زاویه") || L.includes("مثلث")) {
-        const angleOptions = [
-          {q:"زاویه راست چند درجه است؟", ans:"۹۰ درجه", wrong:["۶۰ درجه","۱۸۰ درجه"], exp:"زاویه راست ۹۰ درجه است."},
-          {q:"مجموع زوایای مثلث چند درجه است؟", ans:"۱۸۰ درجه", wrong:["۹۰ درجه","۳۶۰ درجه"], exp:"همیشه ۱۸۰ درجه است."},
-          {q:"زاویه تند کمتر از چند درجه است؟", ans:"۹۰ درجه", wrong:["۱۸۰ درجه","۶۰ درجه"], exp:"تند کمتر از ۹۰ درجه."},
-          {q:"زاویه باز بیشتر از چند درجه است؟", ans:"۹۰ درجه", wrong:["۶۰ درجه","۴۵ درجه"], exp:"باز بیشتر از ۹۰ درجه."}
-        ];
-        const it = angleOptions[i % angleOptions.length];
-        const opts = shuffleWithRand([it.ans, ...it.wrong], rand);
-        qObj = {id,type:i%4===0?"short":"mcq",diff,topic,q:it.q,options:opts,answer:opts.indexOf(it.ans),answers:[it.ans],explain:it.exp};
-      } else if (L.includes("تقارن")) {
-        const items = [
-          {q:"مربع چند محور تقارن دارد؟", ans:"۴", wrong:["۲","۱"], exp:"مربع ۴ محور تقارن دارد."},
-          {q:"مثلث متساوی‌الاضلاع چند محور تقارن دارد؟", ans:"۳", wrong:["۱","۲"], exp:"سه محور تقارن دارد."},
-          {q:"دایره چند محور تقارن دارد؟", ans:"بی‌شمار", wrong:["۲","۴"], exp:"دایره بی‌شمار محور تقارن دارد."},
-          {q:"مستطیل (غیرمربع) چند محور تقارن دارد؟", ans:"۲", wrong:["۴","۱"], exp:"دو محور تقارن دارد."}
-        ];
-        const it = items[i%items.length];
-        const opts = shuffleWithRand([it.ans, ...it.wrong], rand);
-        qObj = {id,type:"mcq",diff,topic,q:it.q,options:opts,answer:opts.indexOf(it.ans),explain:it.exp};
-      } else if (L.includes("اعشار")) {
-        if (L.includes("جمع")) {
-          const a=(Math.floor(rand()*50)+10)/10, b=(Math.floor(rand()*40)+10)/10, ans=+(a+b).toFixed(1);
-          qObj = {id,type:"short",diff,topic,q:`حاصل ${fa(a.toString().replace('.','/'))} + ${fa(b.toString().replace('.','/'))} چند است؟`,answers:[ans.toString(),fa(ans.toString().replace('.','/'))],explain:"جمع اعشار با تراز ممیز."};
-        } else if (L.includes("تفریق")) {
-          const a=(Math.floor(rand()*50)+40)/10, b=(Math.floor(rand()*30)+10)/10, ans=+(a-b).toFixed(1);
-          qObj = {id,type:"short",diff,topic,q:`حاصل ${fa(a.toString().replace('.','/'))} − ${fa(b.toString().replace('.','/'))} چند است؟`,answers:[ans.toString(),fa(ans.toString().replace('.','/'))],explain:"تفریق اعشار با تراز ممیز."};
-        } else if (L.includes("کسر و اعشار")) {
-          const pairs = [["۱/۲","۰/۵"],["۱/۴","۰/۲۵"],["۳/۴","۰/۷۵"],["۱/۵","۰/۲"]];
-          const p = pairs[i%pairs.length];
-          const opts = shuffleWithRand([p[1], "۰/۳", "۰/۱"], rand);
-          qObj = {id,type:"mcq",diff,topic,q:`کسر ${p[0]} برابر با کدام اعشار است؟`,options:opts,answer:opts.indexOf(p[1]),explain:"تبدیل کسر به اعشار."};
-        } else {
-          const a=(Math.floor(rand()*50)+10)/10;
-          const ans=+(a/2).toFixed(2);
-          qObj = {id,type:"short",diff,topic,q:`حاصل ${fa(a.toString().replace('.','/'))} ÷ ۲ چند است؟`,answers:[ans.toString()],explain:"نصف کردن."};
-        }
-      } else if (L.includes("درصد")) {
-        const p = [10,20,25,50,75][Math.floor(rand()*5)], n = [20,40,60,80,100,200][Math.floor(rand()*6)], ans=(n*p)/100;
-        qObj = {id,type:"short",diff,topic,q:`${fa(p)} درصد از ${fa(n)} چند است؟`,answers:[String(ans),fa(ans)],explain:`${fa(p)}٪ از ${fa(n)}`};
-      } else if (L.includes("نسبت") || L.includes("تناسب")) {
-        const a=1+Math.floor(rand()*5), b=2+Math.floor(rand()*7), k=2+Math.floor(rand()*4);
-        if (i%2===0) {
-          qObj = {id,type:"short",diff,topic,q:`اگر ۲ دفتر ${fa(10*k)} هزار تومان باشد، ۴ دفتر چند هزار تومان است؟`,answers:[String(20*k),fa(20*k)],explain:"دو برابر شدن تعداد، دو برابر قیمت."};
-        } else {
-          const g = [2,3,4][Math.floor(rand()*3)];
-          qObj = {id,type:"short",diff,topic,q:`نسبت ${fa(a*g)} به ${fa(b*g)} ساده‌شده چیست؟ (مثلاً aبهb)`,answers:[`${a}به${b}`,`${a}/${b}`],explain:"تقسیم بر مقسوم‌علیه مشترک."};
-        }
-      } else if (L.includes("میانگین") || L.includes("آمار") || L.includes("مد") || L.includes("نمودار")) {
-        const nums=[2+Math.floor(rand()*10),4+Math.floor(rand()*10),6+Math.floor(rand()*10)];
-        const sum=nums.reduce((a,b)=>a+b,0);
-        const ans=+(sum/3).toFixed(1);
-        qObj = {id,type:"short",diff,topic,q:`میانگین اعداد ${fa(nums[0])}، ${fa(nums[1])} و ${fa(nums[2])} تقریباً چند است؟`,answers:[String(ans),fa(ans),String(Math.round(ans)),fa(Math.round(ans))],explain:"مجموع تقسیم بر تعداد."};
-      } else if (L.includes("احتمال")) {
-        const opts = shuffleWithRand(["۱/۲","۱/۳","۱/۶"], rand);
-        qObj = {id,type:"mcq",diff,topic,q:i%2===0?"احتمال آمدن شیر یا خط در یک پرتاب سکه کدام است؟":"احتمال آمدن عدد زوج در پرتاب تاس چند است؟",options:opts,answer:opts.indexOf("۱/۲"),explain:"دو حالت مساوی از کل."};
-      } else if (L.includes("حجم")) {
-        if (L.includes("مستطیل")) {
-          const a=2+Math.floor(rand()*5), b=2+Math.floor(rand()*5), c=2+Math.floor(rand()*5), ans=a*b*c;
-          qObj = {id,type:"short",diff,topic,q:`حجم مکعب مستطیل ${fa(a)}×${fa(b)}×${fa(c)} چند است؟`,answers:[String(ans),fa(ans)],explain:"طول×عرض×ارتفاع."};
-        } else {
-          const s=2+Math.floor(rand()*6), ans=s**3;
-          qObj = {id,type:"short",diff,topic,q:`حجم مکعبی با ضلع ${fa(s)} چند است؟`,answers:[String(ans),fa(ans)],explain:"ضلع×ضلع×ضلع."};
-        }
-      } else if (L.includes("دایره")) {
-        const r=2+Math.floor(rand()*5), ans=+(2*3.14*r).toFixed(2);
-        qObj = {id,type:"short",diff,topic,q:`محیط دایره با شعاع ${fa(r)} (π≈۳/۱۴) تقریباً چند است؟`,answers:[String(ans)],explain:"۲πr."};
-      } else if (L.includes("ماشین") || L.includes("ورودی")) {
-        const a=2+Math.floor(rand()*4), b=1+Math.floor(rand()*8), x=2+Math.floor(rand()*8), y=a*x+b;
-        qObj = {id,type:"short",diff,topic,q:`در ماشین «ضرب در ${fa(a)} + ${fa(b)}»، خروجی ورودی ${fa(x)} چند است؟`,answers:[String(y),fa(y)],explain:`${fa(a)}×${fa(x)}+${fa(b)}=${fa(y)}`};
+      const a = 2 + ((i*7 + seed) % 12), b = 2 + ((i*5 + seed) % 9);
+      const isAdd = (chapter+lesson).includes("جمع") || (chapter+lesson).includes("محیط");
+      const isMul = (chapter+lesson).includes("ضرب") || (chapter+lesson).includes("مساحت");
+      if (i % 4 === 0) {
+        const qText = isMul ? `حاصل ${fa(a)} × ${fa(b)} چند است؟` : isAdd ? `حاصل ${fa(a+b)} + ${fa(b)} چند است؟` : `حاصل ${fa(a)} + ${fa(b)} چند است؟`;
+        const ans = isMul ? a*b : isAdd ? (a+b)+b : a+b;
+        const opts = [fa(ans), fa(ans+1), fa(ans-1)];
+        qs.push({id:key+i, type:"mcq", diff, q:qText, options:opts, answer:0, explain:"محاسبه مستقیم ریاضی"});
+      } else if (i % 4 === 1) {
+        const ans = isMul ? a*b : a+b;
+        qs.push({id:key+i, type:"short", diff, q:isMul?`حاصل ${fa(a)}×${fa(b)} (فقط عدد)`: `حاصل ${fa(a)}+${fa(b)} (فقط عدد)`, answers:[String(ans), fa(ans)], explain:"پاسخ عددی"});
+      } else if (i % 4 === 2) {
+        const ans = (a*b);
+        qs.push({id:key+i, type:"mcq", diff, q:`کدام گزینه پاسخ درست ${fa(a)} و ${fa(b)} است؟`, options:[fa(ans), fa(ans+2), fa(ans+5)], answer:0, explain:"محاسبه"});
       } else {
-        const a=2+Math.floor(rand()*10), b=2+Math.floor(rand()*10), ans=a+b;
-        qObj = {id,type:"short",diff,topic,q:`حاصل ${fa(a)} + ${fa(b)} چند است؟`,answers:[String(ans),fa(ans)],explain:"جمع مستقیم."};
+        qs.push({id:key+i, type:"desc", diff, q:`با یک مثال توضیح بده این مبحث (${lesson}) چه کاربردی دارد.`, keywords:["مثال","ریاضی","عدد"], sample:"با مثال عددی توضیح داده شود.", rubric:["مثال درست","توضیح روشن"], explain:"پاسخ تشریحی"});
       }
-      qs.push(qObj);
     } else {
-      // علوم / فارسی / مطالعات / هدیه
-      let pool = sciFacts;
-      if (isPersian) pool = persianFacts;
-      else if (isSocial) pool = socialFacts;
-      else if (isHedieh) pool = hediehFacts;
-
-      // تطبیق بهتر با درس
-      let filtered = pool;
-      const topicMap = {
-        "مترادف": persianFacts.filter(x=>x[0].includes("مترادف")),
-        "متضاد": persianFacts.filter(x=>x[0].includes("متضاد")),
-        "جمع": persianFacts.filter(x=>x[0].includes("جمع")),
-        "دستور": persianFacts.filter(x=>["نهاد","فعل","مفعول","صفت","قید","فعل ماضی","فعل مضارع"].some(k=>x[0].includes(k))),
-        "املا": persianFacts.filter(x=>x[0].match(/خوشحال|ذوق|مغز|صبح/)),
-        "شعر": persianFacts.filter(x=>x[0].includes("بود") || x[0].includes("روزی")),
-        "مخلوط": sciFacts.filter(x=>["مخلوط","محلول","آهنربا","تبخیر"].includes(x[0])),
-        "انرژی": sciFacts.filter(x=>["خورشید","انرژی تجدیدپذیر","انرژی جنبشی"].includes(x[0])),
-        "الکتریسیته": sciFacts.filter(x=>["مدار بسته","کلید","مس","پلاستیک"].includes(x[0])),
-        "گرما": sciFacts.filter(x=>["گرما","ذوب","تبخیر","میعان"].includes(x[0])),
-        "سنگ": sciFacts.filter(x=>x[0].includes("سنگ")),
-        "آهنربا": sciFacts.filter(x=>x[0].includes("قطب") || x[0]==="آهنربا"),
-        "نور": sciFacts.filter(x=>["بازتاب نور","عدسی محدب","عدسی مقعر"].includes(x[0])),
-        "فسیل": sciFacts.filter(x=>["فسیل","سنگ رسوبی"].includes(x[0])),
-        "بدن": sciFacts.filter(x=>["اسکلت","ماهیچه","مفصل","قلب"].includes(x[0])),
-        "حواس": sciFacts.filter(x=>["چشم","گوش","پوست"].includes(x[0])),
-        "ماشین": sciFacts.filter(x=>["اهرم","قرقره"].includes(x[0])),
-        "نیرو": sciFacts.filter(x=>["نیرو","اصطکاک","وزن"].includes(x[0])),
-        "خاک": sciFacts.filter(x=>["خاک","هوموس","فتوسنتز"].includes(x[0])),
-        "خانواده": socialFacts.slice(0,5),
-        "نقشه": socialFacts.slice(5,12),
-        "تاریخ": socialFacts.slice(12,20),
-        "خداشناسی": hediehFacts.slice(0,8),
-        "پیامبران": hediehFacts.slice(8,16),
-        "اخلاق": hediehFacts.slice(16,24)
-      };
-      for (const k of Object.keys(topicMap)) {
-        if (L.includes(k) && topicMap[k].length) { filtered = topicMap[k]; break; }
-      }
-
-      const item = filtered[i % filtered.length];
-      const term = item[0], correct = item[1], wrongs = item[2];
-      let explain = item[3] || `${term}: ${correct}`;
-      const varType = i % 6;
-
-      if (varType < 2) {
-        const opts = shuffleWithRand([correct, ...wrongs].slice(0,3), rand);
-        qs.push({id,type:"mcq",diff,topic,q:`درباره «${term}» کدام گزینه درست است؟`,options:opts,answer:opts.indexOf(correct),explain});
-      } else if (varType < 4) {
-        qs.push({id,type:"short",diff,topic,q:`«${term}» چه معنایی دارد یا چه ویژگی دارد؟`,answers:[correct],explain});
-      } else if (varType === 4) {
-        const opts = shuffleWithRand(["درست","نادرست"], rand);
-        const isTrue = i % 2 === 0;
-        qs.push({id,type:"mcq",diff,topic,q:`درست یا نادرست: «${term}» — ${isTrue ? correct : wrongs[0]}`,options:opts,answer:opts.indexOf(isTrue?"درست":"نادرست"),explain});
+      const facts = book.includes("علوم")
+        ? [["مشاهده","استفاده از حواس",["حدس زدن","نقاشی"]],["مخلوط","از دو یا چند ماده",["فقط یک ماده","فلز"]],["انرژی","منبع اصلی خورشید",["ماه","باد"]],["مدار بسته","جریان دارد",["قطع است","خاموش"]],["ذوب","جامد به مایع",["مایع به بخار","بخار به مایع"]],["آهنربا","آهن را جذب می‌کند",["مس","طلا"]],["نیرو","هل دادن یا کشیدن",["انرژی","ماده"]],["فسیل","در رسوبی",["آذرین","دگرگونی"]]]
+        : [["مترادف شاد","خوشحال",["غمگین","خسته"]],["متضاد بزرگ","کوچک",["بلند","زیاد"]],["جمع کتاب","کتاب‌ها",["کتابی","کتابچه"]],["نهاد","موضوع جمله",["مفعول","قید"]],["فعل ماضی","گذشته",["حال","آینده"]],["علامت سؤال","پایان پرسشی",["خبری","تعجبی"]],["تشبیه","مانند کردن دو چیز",["مخالف","سؤال"]],["دل دریایی","دل بزرگ و مهربان",["دل کوچک","سنگ"]]];
+      const f = facts[i % facts.length];
+      if (i % 3 === 0) {
+        const opts = [f[1], ...f[2]];
+        qs.push({id:key+i, type:"mcq", diff, q:`درباره «${f[0]}» کدام درست است؟`, options:opts, answer:0, explain:`${f[0]}: ${f[1]}`});
+      } else if (i % 3 === 1) {
+        qs.push({id:key+i, type:"short", diff, q:`«${f[0]}» چه معنایی دارد یا چه ویژگی دارد؟`, answers:[f[1]], explain:`پاسخ: ${f[1]}`});
       } else {
-        qs.push({id,type:"desc",diff,topic,q:`درباره «${term}» یک توضیح کوتاه بنویس.`,keywords:[term, correct],sample:`${term}: ${correct}`,rubric:["اشاره به مفهوم اصلی","بیان درست"],explain});
+        qs.push({id:key+i, type:"desc", diff, q:`درباره «${f[0]}» یک توضیح کوتاه بنویس.`, keywords:[f[0], f[1]], sample:`${f[0]}: ${f[1]}`, rubric:["اشاره به مفهوم اصلی"], explain:"توضیح کوتاه"});
       }
     }
   }
-
-  // تضمین ۵۰ سؤال یکتا (در صورت تکرار عنوان، شماره می‌خورد)
-  const seen = new Set();
-  qs.forEach((q, idx) => {
-    let base = q.q.trim();
-    if (seen.has(base)) {
-      q.q = `${base} (سؤال ${fa(idx+1)})`;
-    }
-    seen.add(q.q.trim());
-    q.id = `${key.replace(/\s/g,'_')}_${idx}`;
-  });
-
-  questionCache[key] = qs;
+  qCache[key] = qs;
   return qs;
 }
 
-// ================== وضعیت و ذخیره‌سازی ==================
-const store = {
-  get(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch { return def; } },
-  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
-};
-
-let teacherProfile = store.get("tamrinyar_teacher_profile", null);
-let roster = store.get("tamrinyar_roster", []);
-let classResults = store.get("tamrinyar_results", []);
-let createdTasks = store.get("tamrinyar_tasks", []);
-
-// مخاطبین و گروه‌های نمونه ایتا
-const EITAA_CONTACTS = [
-  {id:"c1", name:"زهرا محمدی", eitaaId:"@zahra_m"},
-  {id:"c2", name:"علی رضایی", eitaaId:"@ali_r"},
-  {id:"c3", name:"محمد حسینی", eitaaId:"@m_hosseini"},
-  {id:"c4", name:"فاطمه کریمی", eitaaId:"@fateme_k"},
-  {id:"c5", name:"امیر احمدی", eitaaId:"@amir_a"},
-  {id:"c6", name:"سارا نوری", eitaaId:"@sara_n"}
-];
-const EITAA_GROUPS = [
-  {id:"g1", name:"گروه اولیا - چهارم الف", members:[
-    {id:"g1m1", name:"زهرا محمدی", eitaaId:"@zahra_m"},
-    {id:"g1m2", name:"علی رضایی", eitaaId:"@ali_r"},
-    {id:"g1m3", name:"فاطمه کریمی", eitaaId:"@fateme_k"},
-    {id:"g1m4", name:"حسین قاسمی", eitaaId:"@hossein_q"}
-  ]},
-  {id:"g2", name:"گروه کلاسی - پنجم ب", members:[
-    {id:"g2m1", name:"محمد حسینی", eitaaId:"@m_hosseini"},
-    {id:"g2m2", name:"سارا نوری", eitaaId:"@sara_n"},
-    {id:"g2m3", name:"امیر احمدی", eitaaId:"@amir_a"},
-    {id:"g2m4", name:"نگار صادقی", eitaaId:"@negar_s"}
-  ]}
-];
-
-// ================== ورود معلم ==================
-function renderTeacherGate() {
-  const loginCard = document.getElementById('teacherLoginCard');
-  const rosterCard = document.getElementById('rosterCard');
-  const createCard = document.getElementById('createTaskCard');
-  const resultsCard = document.getElementById('resultsCard');
-  const loggedBox = document.getElementById('teacherLoggedBox');
-
-  if (!teacherProfile) {
-    loginCard.classList.remove('hidden');
-    rosterCard.classList.add('hidden');
-    createCard.classList.add('hidden');
-    resultsCard.classList.add('hidden');
-    loggedBox.classList.add('hidden');
-  } else {
-    loggedBox.classList.remove('hidden');
-    loggedBox.innerHTML = `
-      <div class="ok-box">✅ وارد شده‌اید: <b>${esc(teacherProfile.name)}</b> — مدرسه ${esc(teacherProfile.school||"-")} — کلاس ${esc(teacherProfile.className||"-")}</div>
-      <button class="small-btn" onclick="logoutTeacher()">خروج معلم</button>
-    `;
-    rosterCard.classList.remove('hidden');
-    createCard.classList.remove('hidden');
-    resultsCard.classList.remove('hidden');
-    document.getElementById('teacherNameInput').value = teacherProfile.name || "";
-    document.getElementById('teacherSchoolInput').value = teacherProfile.school || "";
-    document.getElementById('teacherClassInput').value = teacherProfile.className || "";
-  }
+// ===== مدیر =====
+function loginAdmin() {
+  const name = document.getElementById('adminNameInput').value.trim();
+  if (name.length < 2) return alert("نام مدیر/مدرسه را وارد کنید.");
+  adminProfile = { name, year: document.getElementById('adminYearInput').value.trim() || "۱۴۰۵-۱۴۰۶" };
+  store.set("ty_admin", adminProfile);
+  renderAdminGate();
 }
-function loginTeacher() {
-  const name = document.getElementById('teacherNameInput').value.trim();
-  if (name.length < 2) return alert("نام معلم را وارد کنید.");
-  teacherProfile = {
-    name,
-    school: document.getElementById('teacherSchoolInput').value.trim(),
-    className: document.getElementById('teacherClassInput').value.trim()
-  };
-  store.set("tamrinyar_teacher_profile", teacherProfile);
-  renderTeacherGate();
-  populateTextbooks();
-  renderRoster();
-  renderClassStats();
+function renderAdminGate() {
+  const logged=document.getElementById('adminLoggedBox'), c1=document.getElementById('adminClassCard'), c2=document.getElementById('adminRosterCard'), c3=document.getElementById('adminReportCard');
+  if (!adminProfile) { logged.classList.add('hidden'); c1.classList.add('hidden'); c2.classList.add('hidden'); c3.classList.add('hidden'); return; }
+  logged.classList.remove('hidden'); c1.classList.remove('hidden'); c3.classList.remove('hidden');
+  logged.innerHTML = `<div class="ok-box">✅ مدیر: <b>${esc(adminProfile.name)}</b> — سال ${esc(adminProfile.year)}</div>`;
+  renderAdminClasses(); renderAdminRoster(); renderAdminReport();
 }
-function logoutTeacher() {
-  teacherProfile = null;
-  store.set("tamrinyar_teacher_profile", null);
-  renderTeacherGate();
+function createClassByAdmin() {
+  const name = document.getElementById('newClassName').value.trim();
+  const teacher = document.getElementById('newClassTeacher').value.trim();
+  const code = document.getElementById('newClassCode').value.trim() || ("CLS" + Math.floor(Math.random()*900+100));
+  if (!name || !teacher) return alert("نام کلاس و معلم را وارد کنید.");
+  const cls = { id:"c"+Date.now(), name, teacher, code, year:adminProfile?.year||"۱۴۰۵", students:[] };
+  classes.push(cls); store.set("ty_classes", classes); selectedClassId = cls.id;
+  document.getElementById('newClassName').value=""; document.getElementById('newClassTeacher').value=""; document.getElementById('newClassCode').value="";
+  renderAdminClasses(); renderAdminRoster(); alert("کلاس ساخته شد ✅");
+}
+function renderAdminClasses() {
+  const box = document.getElementById('adminClassesList');
+  if (!classes.length) { box.innerHTML = `<span class="muted">کلاسی ثبت نشده.</span>`; return; }
+  box.innerHTML = classes.map(c => `<div class="class-card ${c.id===selectedClassId?'active':''}">
+    <b>🏫 ${esc(c.name)}</b> — معلم: ${esc(c.teacher)} — ${fa(c.students.length)} دانش‌آموز<br/>
+    <span class="muted">کد: <b>${esc(c.code)}</b> • سال: ${esc(c.year)}</span><br/>
+    <button class="small-btn" onclick="selectAdminClass('${c.id}')">مدیریت دانش‌آموزان</button>
+  </div>`).join('');
+}
+function selectAdminClass(id) { selectedClassId = id; renderAdminClasses(); renderAdminRoster(); renderTargetStudents(); }
+function getSelectedClass() { return classes.find(c => c.id === selectedClassId); }
+function renderAdminRoster() {
+  const card = document.getElementById('adminRosterCard'), c = getSelectedClass();
+  if (!c) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  document.getElementById('selectedClassInfo').textContent = `${c.name} | معلم: ${c.teacher} | سال: ${c.year}`;
+  document.getElementById('adminClassCodeBox').textContent = c.code;
+  document.getElementById('adminRosterCount').textContent = `تعداد دانش‌آموزان: ${fa(c.students.length)}`;
+  document.getElementById('adminRosterList').innerHTML = c.students.map((s,idx)=>`<span class="student-chip">👤 ${esc(s.name)} <button onclick="removeAdminStudent(${idx})">×</button></span>`).join('') || `<span class="muted">خالی است.</span>`;
+}
+function addStu(s) { const c=getSelectedClass(); if(!c||!s.name)return; if(!c.students.some(x=>x.name===s.name)){c.students.push({name:s.name,eitaaId:s.eitaaId||""});store.set("ty_classes",classes);} }
+function removeAdminStudent(idx) { const c=getSelectedClass(); if(!c)return; c.students.splice(idx,1); store.set("ty_classes",classes); renderAdminRoster(); renderAdminClasses(); }
+function addManualStudentAdmin() { const inp=document.getElementById('adminManualStudent'); if(!inp.value.trim())return; addStu({name:inp.value.trim()}); inp.value=""; renderAdminRoster(); renderAdminClasses(); }
+function toggleBulkStudents(){ document.getElementById('adminBulkBox').classList.toggle('hidden'); }
+function importBulkStudents(){ const raw=document.getElementById('adminBulkInput').value.trim(); if(!raw)return; raw.split("\n").map(s=>s.trim()).filter(Boolean).forEach(n=>addStu({name:n})); document.getElementById('adminBulkInput').value=""; renderAdminRoster(); renderAdminClasses(); alert("اضافه شد ✅"); }
+let pickedGrp = null;
+function openAdminGroupPicker(){
+  const box=document.getElementById('adminGroupPickerBox'); box.classList.toggle('hidden'); if(box.classList.contains('hidden'))return;
+  box.innerHTML = `<b>گروه‌های ایتای مدرسه:</b>` + EITAA_GROUPS.map(g=>`<div style="padding:6px 0;border-bottom:1px dashed #ccc"><b>${esc(g.name)}</b> (${fa(g.members.length)} عضو) <button class="small-btn" onclick="pickGrp('${g.id}')">انتخاب اعضا</button></div>`).join('');
+}
+function pickGrp(id){
+  const g=EITAA_GROUPS.find(x=>x.id===id); pickedGrp=g;
+  const box=document.getElementById('adminGroupPickerBox');
+  box.innerHTML = `<b>اعضای ${esc(g.name)}:</b>` + g.members.map((m,i)=>`<label style="display:block;padding:4px 0"><input type="checkbox" class="grp-cb" value="${i}" checked style="width:auto"/> ${esc(m.name)}</label>`).join('') + `<button class="primary" onclick="addPickedGrp()">افزودن انتخاب‌شده‌ها</button>`;
+}
+function addPickedGrp(){
+  const checks=[...document.querySelectorAll('.grp-cb:checked')];
+  checks.forEach(cb=>{ const m=pickedGrp.members[+cb.value]; addStu(m); });
+  renderAdminRoster(); renderAdminClasses(); document.getElementById('adminGroupPickerBox').classList.add('hidden'); alert(`${fa(checks.length)} نفر اضافه شد ✅`);
+}
+function renderAdminReport(){
+  const box=document.getElementById('adminReportBox');
+  if(!classResults.length){ box.textContent="هنوز نتیجه‌ای ثبت نشده."; return; }
+  const late=classResults.filter(r=>r.isLate).length;
+  box.innerHTML=`<div class="stat"><div>کل پاسخ‌ها<br>${fa(classResults.length)}</div><div class="${late?'late':''}">با تأخیر<br>${fa(late)}</div></div>`;
 }
 
-// ================== مدیریت دانش‌آموزان ==================
-function renderRoster() {
-  const listBox = document.getElementById('rosterList');
-  const countEl = document.getElementById('rosterCount');
-  if (!roster.length) {
-    countEl.textContent = "هنوز دانش‌آموزی به کلاس اضافه نشده است.";
-    listBox.innerHTML = "";
-  } else {
-    countEl.textContent = `${fa(roster.length)} دانش‌آموز در کلاس ${teacherProfile?.className || ""}`;
-    listBox.innerHTML = roster.map((s, idx) => `
-      <span class="student-chip">👤 ${esc(s.name)} ${s.eitaaId?`<span class="muted">(${esc(s.eitaaId)})</span>`:""}
-        <button onclick="removeStudent(${idx})">×</button>
-      </span>
-    `).join('');
-  }
+// ===== معلم =====
+function pickTeacherFromAdmin(){ document.getElementById('teacherNameInput').value = document.getElementById('teacherSelectFromAdmin').value; }
+function loginTeacher(){
+  const name=document.getElementById('teacherNameInput').value.trim(); if(name.length<2)return alert("نام معلم را وارد کنید.");
+  teacherProfile={name}; store.set("ty_teacher", teacherProfile); renderTeacherGate();
+}
+function renderTeacherGate(){
+  const sel=document.getElementById('teacherSelectFromAdmin');
+  sel.innerHTML=`<option value="">— انتخاب از لیست مدیر —</option>` + [...new Set(classes.map(c=>c.teacher))].map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  const logged=document.getElementById('teacherLoggedBox'), cc=document.getElementById('teacherClassCard'), cr=document.getElementById('createTaskCard'), rc=document.getElementById('resultsCard');
+  if(!teacherProfile){ logged.classList.add('hidden'); cc.classList.add('hidden'); cr.classList.add('hidden'); rc.classList.add('hidden'); return; }
+  logged.classList.remove('hidden'); cc.classList.remove('hidden'); cr.classList.remove('hidden'); rc.classList.remove('hidden');
+  logged.innerHTML=`<div class="ok-box">✅ معلم: <b>${esc(teacherProfile.name)}</b></div>`;
+  renderTeacherClasses(); populateTextbooks(); renderClassStats(); updateSelectedSummary();
+}
+function getTeacherClasses(){ return teacherProfile ? classes.filter(c=>c.teacher.trim()===teacherProfile.name.trim()) : []; }
+function renderTeacherClasses(){
+  const box=document.getElementById('teacherClassesBox'), list=getTeacherClasses();
+  if(!list.length){ box.innerHTML=`<div class="warn-box">کلاسی برای شما ثبت نشده است. مدیر مدرسه ابتدا کلاس را بسازد.</div>`; return; }
+  box.innerHTML=list.map(c=>`<div class="class-card ${c.id===selectedClassId?'active':''}"><b>${esc(c.name)}</b> (${fa(c.students.length)} دانش‌آموز)<br/><button class="small-btn" onclick="selectAdminClass('${c.id}')">انتخاب این کلاس</button></div>`).join('');
   renderTargetStudents();
 }
-function addStudentToRoster(s) {
-  if (!s || !s.name) return;
-  if (roster.some(x => x.name === s.name && x.eitaaId === (s.eitaaId||""))) return;
-  roster.push({id: "s"+Date.now()+Math.random(), name:s.name, eitaaId:s.eitaaId||"", group:s.group||""});
-  store.set("tamrinyar_roster", roster);
-}
-function removeStudent(idx) {
-  roster.splice(idx,1);
-  store.set("tamrinyar_roster", roster);
-  renderRoster();
-}
-function addManualStudent() {
-  const inp = document.getElementById('manualStudentInput');
-  const name = inp.value.trim();
-  if (!name) return alert("نام دانش‌آموز را بنویسید.");
-  addStudentToRoster({name, eitaaId:""});
-  inp.value = "";
-  renderRoster();
-}
-function openContactPicker() {
-  const box = document.getElementById('contactPickerBox');
-  box.classList.toggle('hidden');
-  if (box.classList.contains('hidden')) return;
-  box.innerHTML = `<p class="muted"><b>مخاطبین ایتا:</b></p>` +
-    EITAA_CONTACTS.map(c => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #cbd5e1">
-        <span>👤 ${esc(c.name)} <span class="muted">${esc(c.eitaaId)}</span></span>
-        <button class="small-btn" style="margin:0" onclick='addFromContact(${JSON.stringify(c)})'>افزودن</button>
-      </div>
-    `).join('');
-}
-function addFromContact(c) {
-  addStudentToRoster({name:c.name, eitaaId:c.eitaaId});
-  renderRoster();
-  alert(`${c.name} به کلاس اضافه شد ✅`);
-}
-function openGroupPicker() {
-  const box = document.getElementById('groupPickerBox');
-  box.classList.toggle('hidden');
-  if (box.classList.contains('hidden')) return;
-  box.innerHTML = `<p class="muted"><b>گروه‌های ایتا:</b></p>` +
-    EITAA_GROUPS.map(g => `
-      <div style="padding:8px 0;border-bottom:1px dashed #cbd5e1">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <b>📢 ${esc(g.name)} (${fa(g.members.length)} عضو)</b>
-          <button class="small-btn" style="margin:0" onclick='addWholeGroup("${g.id}")'>افزودن همه</button>
-        </div>
-        <div class="muted" style="margin-top:4px">${g.members.map(m=>esc(m.name)).join("، ")}</div>
-      </div>
-    `).join('');
-}
-function addWholeGroup(gid) {
-  const g = EITAA_GROUPS.find(x => x.id === gid);
-  if (!g) return;
-  g.members.forEach(m => addStudentToRoster({name:m.name, eitaaId:m.eitaaId, group:g.name}));
-  renderRoster();
-  alert(`اعضای ${g.name} اضافه شدند ✅`);
-}
-function renderTargetStudents() {
-  const box = document.getElementById('targetStudentsBox');
-  if (!box) return;
-  if (!roster.length) {
-    box.innerHTML = `<span class="muted">لیست کلاس خالی است؛ ابتدا دانش‌آموز اضافه کنید یا تکلیف برای «همه» بسازید.</span>`;
-    return;
-  }
-  box.innerHTML = roster.map((s, idx) => `
-    <label style="display:inline-flex;align-items:center;gap:4px;margin:3px;font-size:12px">
-      <input type="checkbox" class="target-student-cb" value="${esc(s.name)}" checked style="width:auto" />
-      ${esc(s.name)}
-    </label>
-  `).join('');
-}
 
-// ================== دانش‌آموز / تمرین آزاد ==================
-let currentTask = null;
-let studentSelected = {}, studentShort = {}, studentDesc = {};
-let freeGrade = 4;
-
-function setFreeGrade(g) {
-  freeGrade = g;
-  document.getElementById('fg4').classList.toggle('active', g === 4);
-  document.getElementById('fg5').classList.toggle('active', g === 5);
-  populateFreeTextbooks();
+// ===== دانش‌آموز =====
+function joinClassByCode(){
+  const code=document.getElementById('classJoinCodeInput').value.trim(), msg=document.getElementById('joinClassMsg');
+  if(!code){msg.textContent="کد کلاس را وارد کنید.";return;}
+  const cls=classes.find(c=>c.code.toLowerCase()===code.toLowerCase());
+  if(!cls){msg.textContent="کلاس یافت نشد.";return;}
+  const name=eitaaUserName||"دانش‌آموز";
+  if(!cls.students.some(s=>s.name===name)){ cls.students.push({name}); store.set("ty_classes",classes); }
+  msg.textContent=`✅ ${name} در کلاس ${cls.name} ثبت شد.`;
 }
-function populateFreeTextbooks() {
-  const sel = document.getElementById('freeTextbook');
-  const books = Object.keys(CURRICULUM[freeGrade] || {});
-  sel.innerHTML = books.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
-  populateFreeChapters();
+let currentTask=null, stuSel={}, stuShort={}, stuDesc={}, freeGrade=4;
+function setFreeGrade(g){ freeGrade=g; document.getElementById('fg4').classList.toggle('active',g===4); document.getElementById('fg5').classList.toggle('active',g===5); populateFreeBooks(); }
+function populateFreeBooks(){ const s=document.getElementById('freeTextbook'); s.innerHTML=Object.keys(CURRICULUM[freeGrade]).map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join(''); populateFreeChapters(); }
+function populateFreeChapters(){ const b=document.getElementById('freeTextbook').value; document.getElementById('freeChapter').innerHTML=Object.keys(CURRICULUM[freeGrade][b]).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''); populateFreeLessons(); }
+function populateFreeLessons(){ const b=document.getElementById('freeTextbook').value, c=document.getElementById('freeChapter').value; document.getElementById('freeLesson').innerHTML=(CURRICULUM[freeGrade][b][c]||[]).map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join(''); }
+function startFreePractice(){
+  const b=document.getElementById('freeTextbook').value, c=document.getElementById('freeChapter').value, l=document.getElementById('freeLesson').value;
+  const qs=getQs(freeGrade,b,c,l).slice(0,5);
+  currentTask={id:"F"+Date.now(), title:`تمرین آزاد: ${l}`, book:b, chapter:c, lesson:l, deadline:null, targetStudents:[], questions:qs};
+  renderTask(); document.getElementById('studentTaskCard').scrollIntoView({behavior:'smooth'});
 }
-function populateFreeChapters() {
-  const book = document.getElementById('freeTextbook').value;
-  const sel = document.getElementById('freeChapter');
-  const chapters = Object.keys(CURRICULUM[freeGrade]?.[book] || {});
-  sel.innerHTML = chapters.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  populateFreeLessons();
+function loadDemoTask(){
+  const b="ریاضی چهارم", c="فصل ۲: کسرها", l="جمع کسرها";
+  currentTask={id:"D1", title:`نمونه: ${l}`, book:b, chapter:c, lesson:l, deadline:Date.now()-3600000, targetStudents:["زهرا محمدی","علی رضایی"], questions:getQs(4,b,c,l).slice(0,5)};
+  renderTask();
 }
-function populateFreeLessons() {
-  const book = document.getElementById('freeTextbook').value;
-  const chapter = document.getElementById('freeChapter').value;
-  const sel = document.getElementById('freeLesson');
-  const lessons = CURRICULUM[freeGrade]?.[book]?.[chapter] || [];
-  sel.innerHTML = lessons.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+function loadTaskFromInput(){
+  const d=dec(document.getElementById('taskCodeInput').value); if(!d||!d.questions)return alert("کد نامعتبر");
+  currentTask=d; renderTask();
 }
-function startFreePractice() {
-  const book = document.getElementById('freeTextbook').value;
-  const chapter = document.getElementById('freeChapter').value;
-  const lesson = document.getElementById('freeLesson').value;
-  const all = getLessonQuestions(freeGrade, book, chapter, lesson);
-  const rand = seededRandom(book+chapter+lesson+Date.now());
-  const qs = shuffleWithRand(all, rand).slice(0,5);
-  currentTask = {
-    id:"FREE"+Date.now(),
-    title:`تمرین آزاد: ${book} / ${chapter} / ${lesson}`,
-    grade:freeGrade, book, chapter, lesson,
-    deadline:null, targetStudents:[], questions:qs
-  };
-  resetStudentAnswers();
-  renderStudentTask();
-  document.getElementById('taskInfo').textContent = "تمرین آزاد بارگذاری شد ✅";
-  document.getElementById('studentTaskCard').scrollIntoView({behavior:"smooth"});
-}
-function loadDemoTask() {
-  const grade = 4, book = "ریاضی چهارم", chapter = "فصل ۲: کسرها", lesson = "جمع کسرها";
-  const all = getLessonQuestions(grade, book, chapter, lesson);
-  const qs = all.slice(0,5);
-  currentTask = {
-    id:"DEMO"+Date.now(),
-    title:`نمونه تکلیف: ${book} / ${lesson}`,
-    grade, book, chapter, lesson,
-    deadline: Date.now() - 3600000,
-    targetStudents: roster.map(s=>s.name),
-    questions: qs
-  };
-  resetStudentAnswers();
-  renderStudentTask();
-  document.getElementById('taskInfo').textContent = "تکلیف نمونه بارگذاری شد (مهلت گذشته برای تست تأخیر) ✅";
-}
-function loadTaskFromInput() {
-  const raw = document.getElementById('taskCodeInput').value.trim();
-  const info = document.getElementById('taskInfo');
-  if (!raw) { info.textContent = "کد یا لینک تکلیف را وارد کنید."; return; }
-  const dec = decodeData(raw);
-  if (!dec || !Array.isArray(dec.questions)) { info.textContent = "کد یا لینک تکلیف نامعتبر است."; return; }
-  currentTask = dec;
-  resetStudentAnswers();
-  renderStudentTask();
-  info.textContent = `تکلیف بارگذاری شد: ${dec.title} ✅`;
-}
-function resetStudentAnswers() {
-  studentSelected = {}; studentShort = {}; studentDesc = {};
+function renderTask(){
+  if(!currentTask)return;
+  document.getElementById('taskTitle').textContent=currentTask.title;
+  document.getElementById('taskMeta').textContent=`${currentTask.book||""} • ${fa(currentTask.questions.length)} سؤال`;
+  const db=document.getElementById('deadlineBox'), dl=currentTask.deadline;
+  if(!dl) db.innerHTML=`<div class="ok-box">بدون مهلت</div>`;
+  else if(Date.now()<=dl) db.innerHTML=`<div class="ok-box">⏰ مهلت: ${fmtT(dl)} (${dur(dl-Date.now())} باقی)</div>`;
+  else db.innerHTML=`<div class="warn-box">⏰ مهلت گذشته (${fmtT(dl)}) — ارسال آزاد است؛ تأخیر ${dur(Date.now()-dl)} ثبت می‌شود.</div>`;
+  const sel=document.getElementById('studentNameSelect');
+  const list=currentTask.targetStudents?.length?currentTask.targetStudents:[eitaaUserName];
+  sel.innerHTML=list.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  document.getElementById('studentPickerBox').classList.remove('hidden');
+  document.getElementById('quizBox').innerHTML=currentTask.questions.map((q,i)=>`<div class="q"><b>${fa(i+1)}. ${esc(q.q)}</b><br/>${q.type==='mcq'?q.options.map((o,j)=>`<button class="opt" id="o${i}_${j}" onclick="pickOpt(${i},${j})">${esc(o)}</button>`).join(''):q.type==='short'?`<input id="sh${i}" placeholder="پاسخ"/>`:`<textarea id="ds${i}" rows="2" placeholder="پاسخ..."></textarea>`}</div>`).join('');
   document.getElementById('resultBox').classList.add('hidden');
-  document.getElementById('motherNote').value = "";
-  document.getElementById('motherNeedsHelp').checked = false;
 }
-function renderDeadlineBox() {
-  const box = document.getElementById('deadlineBox');
-  if (!currentTask || !currentTask.deadline) {
-    box.innerHTML = `<div class="ok-box">این تمرین مهلت مشخص ندارد.</div>`;
-    return;
-  }
-  const now = Date.now();
-  const dl = Number(currentTask.deadline);
-  if (now <= dl) {
-    box.innerHTML = `<div class="ok-box">⏰ مهلت ارسال: ${fmtFaTime(dl)} — باقی‌مانده: ${humanDuration(dl - now)}</div>`;
-  } else {
-    box.innerHTML = `<div class="warn-box">⏰ مهلت ارسال گذشته است (${fmtFaTime(dl)}) — اما ارسال شما آزاد است؛ با تأخیر ${humanDuration(now - dl)} ثبت و به معلم گزارش می‌شود.</div>`;
-  }
-}
-function renderStudentTask() {
-  if (!currentTask) return;
-  document.getElementById('taskTitle').textContent = currentTask.title || "حل تمرین";
-  document.getElementById('taskMeta').textContent =
-    `${currentTask.book ? currentTask.book + " • " : ""}${currentTask.chapter ? currentTask.chapter + " • " : ""}${currentTask.lesson ? currentTask.lesson + " • " : ""}${(currentTask.questions||[]).length} سؤال`;
-  renderDeadlineBox();
-
-  // انتخاب نام دانش‌آموز از لیست ارسال‌شده‌ها
-  const picker = document.getElementById('studentPickerBox');
-  const sel = document.getElementById('studentNameSelect');
-  const targets = currentTask.targetStudents || [];
-  if (targets.length) {
-    picker.classList.remove('hidden');
-    sel.innerHTML = targets.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
-  } else {
-    picker.classList.remove('hidden');
-    sel.innerHTML = `<option value="${esc(eitaaUserName)}">${esc(eitaaUserName)} (من)</option>`;
-  }
-
-  const refSel = document.getElementById('motherQuestionRef');
-  refSel.innerHTML = `<option value="general">عمومی (کل تکلیف)</option>` +
-    (currentTask.questions||[]).map((q, i) => `<option value="${i}">سؤال ${fa(i+1)}: ${esc(q.q).slice(0,30)}...</option>`).join('');
-
-  const box = document.getElementById('quizBox');
-  box.innerHTML = (currentTask.questions||[]).map((item, qi) => {
-    if (item.type === "mcq") {
-      return `<div class="q">
-        <p><b>${fa(qi+1)}. ${esc(item.q)}</b> <span class="badge">چندگزینه‌ای</span></p>
-        ${(item.options||[]).map((opt, oi) => `<button class="opt" id="s${qi}o${oi}" onclick="selectStudentOpt(${qi},${oi})">${esc(opt)}</button>`).join('')}
-        <div class="explain hidden" id="sexp${qi}">${esc(item.explain||"")}</div>
-      </div>`;
-    }
-    if (item.type === "short") {
-      return `<div class="q">
-        <p><b>${fa(qi+1)}. ${esc(item.q)}</b> <span class="badge">پاسخ کوتاه</span></p>
-        <input type="text" id="sshort${qi}" placeholder="پاسخ..." oninput="studentShort[${qi}]=this.value" />
-        <div class="explain hidden" id="sexp${qi}">${esc(item.explain||"")}</div>
-      </div>`;
-    }
-    return `<div class="q">
-      <p><b>${fa(qi+1)}. ${esc(item.q)}</b> <span class="badge">تشریحی</span></p>
-      <textarea id="sdesc${qi}" rows="3" placeholder="پاسخ خود را بنویسید..." oninput="studentDesc[${qi}]=this.value"></textarea>
-      <button class="opt" style="margin-top:5px" onclick="document.getElementById('sexp${qi}').classList.remove('hidden')">🔍 دیدن پاسخ نمونه و معیار تصحیح</button>
-      <div class="explain hidden" id="sexp${qi}">
-        <b>پاسخ نمونه:</b> ${esc(item.sample || item.explain || "")}<br/>
-        ${(item.rubric||[]).length ? `<div style="margin-top:4px"><b>معیار نمره‌دهی:</b>${item.rubric.map(r=>`<div>• ${esc(r)}</div>`).join('')}</div>` : ""}
-      </div>
-    </div>`;
-  }).join('');
-}
-function selectStudentOpt(qi, oi) {
-  studentSelected[qi] = oi;
-  const item = currentTask.questions[qi];
-  item.options.forEach((_, idx) => {
-    const el = document.getElementById(`s${qi}o${idx}`);
-    if (el) el.classList.remove('correct','wrong');
-  });
-}
-function submitStudentTask() {
-  if (!currentTask) return alert("تکلیفی بارگذاری نشده.");
-  const qs = currentTask.questions || [];
-  let score = 0;
-  const details = [];
-  const submittedAt = Date.now();
-  const deadline = currentTask.deadline ? Number(currentTask.deadline) : null;
-  const isLate = deadline ? submittedAt > deadline : false;
-  const lateMs = isLate ? submittedAt - deadline : 0;
-
-  qs.forEach((item, qi) => {
-    const exp = document.getElementById(`sexp${qi}`);
-    if (exp) exp.classList.remove('hidden');
-    if (item.type === "mcq") {
-      const chosen = studentSelected[qi];
-      (item.options||[]).forEach((_, oi) => {
-        const el = document.getElementById(`s${qi}o${oi}`);
-        if (!el) return;
-        el.classList.remove('correct','wrong');
-        if (oi === item.answer) el.classList.add('correct');
-        if (chosen === oi && oi !== item.answer) el.classList.add('wrong');
-      });
-      const ok = chosen === item.answer;
-      if (ok) score++;
-      details.push({qi, type:"mcq", q:item.q, studentAnswer: chosen!==undefined?item.options[chosen]:"(بدون پاسخ)", correctAnswer:item.options[item.answer], ok});
-    } else if (item.type === "short") {
-      const input = document.getElementById(`sshort${qi}`);
-      const rawVal = input?.value || "";
-      const val = normalizeDigits(rawVal);
-      const accepted = (item.answers||[]).map(a=>normalizeDigits(a));
-      const ok = accepted.some(a=>val===a || (a.length>2 && val.includes(a)));
-      if (input) {
-        input.style.borderColor = ok ? "var(--ok)" : "var(--bad)";
-        input.style.background = ok ? "#dcfce7" : "#fee2e2";
-        input.style.color = ok ? "#166534" : "#991b1b";
-      }
-      if (ok) score++;
-      details.push({qi, type:"short", q:item.q, studentAnswer:rawVal||"(بدون پاسخ)", correctAnswer:(item.answers||[]).join(" / "), ok});
+function pickOpt(i,j){ stuSel[i]=j; currentTask.questions[i].options.forEach((_,k)=>{const el=document.getElementById(`o${i}_${k}`);if(el)el.classList.remove('correct','wrong');}); }
+function submitStudentTask(){
+  let score=0; const details=[]; const now=Date.now(), dl=currentTask.deadline, late=dl?now>dl:false;
+  currentTask.questions.forEach((q,i)=>{
+    if(q.type==='mcq'){
+      const ch=stuSel[i], ok=ch===q.answer; if(ok)score++;
+      details.push({q:q.q, ans:ch!==undefined?q.options[ch]:"-", cor:q.options[q.answer], ok});
+    } else if(q.type==='short'){
+      const val=norm(document.getElementById(`sh${i}`)?.value||""); const ok=(q.answers||[]).some(a=>norm(a)===val||val.includes(norm(a)));
+      if(ok)score++; details.push({q:q.q, ans:document.getElementById(`sh${i}`)?.value||"-", cor:(q.answers||[]).join("/"), ok});
     } else {
-      const val = (document.getElementById(`sdesc${qi}`)?.value || "").trim();
-      const matched = (item.keywords||[]).some(k=>val.toLowerCase().includes(k.toLowerCase()));
-      if (val && matched) score += 0.5;
-      details.push({qi, type:"desc", q:item.q, studentAnswer:val||"(بدون پاسخ)", correctAnswer:item.sample||"(نیازمند بررسی معلم)", ok:!!matched, note:"تصحیح تشریحی توسط معلم/مادر"});
+      const val=(document.getElementById(`ds${i}`)?.value||""); const ok=(q.keywords||[]).some(k=>val.includes(k));
+      if(ok)score+=0.5; details.push({q:q.q, ans:val||"-", cor:q.sample||"بررسی معلم", ok});
     }
   });
-
-  const total = qs.length;
-  const pct = total ? Math.round((score/total)*100) : 0;
-  const motherNote = document.getElementById('motherNote').value.trim();
-  const motherRef = document.getElementById('motherQuestionRef').value;
-  const motherNeedsHelp = document.getElementById('motherNeedsHelp').checked;
-  const studentName = document.getElementById('studentNameSelect')?.value || eitaaUserName || "دانش‌آموز";
-
-  const resultObj = {
-    taskId: currentTask.id, title: currentTask.title,
-    book: currentTask.book||"", chapter: currentTask.chapter||"", lesson: currentTask.lesson||"",
-    student: studentName, score, total, pct,
-    submittedAt, deadline, isLate, lateMs,
-    motherNote, motherRef, motherNeedsHelp, details
-  };
-  const code = "R-" + encodeData(resultObj);
-
-  const lines = [];
-  lines.push(`گزارش تمرین: ${resultObj.title}`);
-  lines.push(`دانش‌آموز: ${resultObj.student}`);
-  lines.push(`کتاب/فصل/درس: ${resultObj.book||"-"} / ${resultObj.chapter||"-"} / ${resultObj.lesson||"-"}`);
-  lines.push(`نمره: ${fa(score)} از ${fa(total)} (${fa(pct)}٪)`);
-  lines.push(`زمان ارسال: ${fmtFaTime(submittedAt)}`);
-  if (deadline) {
-    lines.push(`مهلت تعیین‌شده: ${fmtFaTime(deadline)}`);
-    lines.push(isLate ? `وضعیت: ⛔ با تأخیر ${humanDuration(lateMs)}` : `وضعیت: ✅ به‌موقع`);
-  } else {
-    lines.push(`وضعیت: بدون مهلت مشخص`);
-  }
-  if (motherNote || motherNeedsHelp) {
-    lines.push(`یادداشت مادر/همراه (${motherRef==="general"?"عمومی":"سؤال "+fa(Number(motherRef)+1)}): ${motherNote||"-"}${motherNeedsHelp?" [نیاز به بررسی معلم]":""}`);
-  }
-  lines.push("--- پاسخ‌ها ---");
-  details.forEach((d, idx) => {
-    lines.push(`${fa(idx+1)}) ${d.q}`);
-    lines.push(`   پاسخ دانش‌آموز: ${d.studentAnswer}`);
-    lines.push(`   پاسخ صحیح/نمونه: ${d.correctAnswer}`);
-    lines.push(`   وضعیت: ${d.ok?"درست/قابل قبول":"نیاز به بررسی/نادرست"}`);
-  });
-  const reportText = lines.join("\n");
-
-  // ذخیره خودکار در کارنامه معلم همین مرورگر
-  classResults.push(resultObj);
-  store.set("tamrinyar_results", classResults);
-
-  const resBox = document.getElementById('resultBox');
-  resBox.classList.remove('hidden');
-  resBox.innerHTML = `
-    <div class="card" style="background:var(--soft);margin:0">
-      <b>نتیجه تصحیح: ${fa(score)} از ${fa(total)} (${fa(pct)}٪) 🎉</b>
-      ${deadline ? (isLate
-        ? `<div class="warn-box">⛔ پاسخ شما با تأخیر ${humanDuration(lateMs)} ارسال شد و این موضوع به معلم گزارش می‌شود.</div>`
-        : `<div class="ok-box">✅ پاسخ شما به‌موقع ارسال شد.</div>`) : ""}
-      <p class="muted">کد نتیجه و متن گزارش را برای معلم در ایتا بفرستید:</p>
-      <div class="code-box" id="resCodeText">${code}</div>
-      <button class="small-btn" onclick="copyEl('resCodeText')">کپی کد نتیجه</button>
-      <div class="report-box" id="reportTextBox">${esc(reportText)}</div>
-      <button class="small-btn" onclick="copyEl('reportTextBox')">کپی متن گزارش برای معلم</button>
-    </div>
-  `;
-}
-function copyEl(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const text = el.textContent;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(()=>alert("کپی شد ✅")).catch(()=>fallbackCopy(el));
-  } else fallbackCopy(el);
-}
-function fallbackCopy(el) {
-  const r = document.createRange(); r.selectNodeContents(el);
-  const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-  alert("متن انتخاب شد؛ Ctrl+C بزنید.");
+  const note=document.getElementById('motherNote').value.trim(), need=document.getElementById('motherNeedsHelp').checked;
+  const res={title:currentTask.title, student:document.getElementById('studentNameSelect').value, score, total:currentTask.questions.length, pct:Math.round(score/currentTask.questions.length*100), submittedAt:now, deadline:dl, isLate:late, lateMs:late?now-dl:0, motherNote:note, motherNeedsHelp:need, details};
+  classResults.push(res); store.set("ty_results",classResults);
+  const code="R-"+enc(res);
+  const lines=[`گزارش: ${res.title}`,`دانش‌آموز: ${res.student}`,`نمره: ${fa(score)} از ${fa(res.total)} (${fa(res.pct)}٪)`,`مهلت: ${dl?fmtT(dl):"ندارد"}`,`وضعیت: ${late?`تأخیر ${dur(res.lateMs)}`:"به‌موقع"}`, note?`یادداشت مادر: ${note}${need?" [بررسی معلم]":""}`:""];
+  document.getElementById('resultBox').classList.remove('hidden');
+  document.getElementById('resultBox').innerHTML=`<div class="card" style="background:var(--soft)"><b>نتیجه: ${fa(score)}/${fa(res.total)}</b>${late?`<div class="warn-box">تأخیر ${dur(res.lateMs)}</div>`:""}<div class="code-box" id="rc">${code}</div><button class="small-btn" onclick="copyEl('rc')">کپی کد نتیجه</button><div class="report-box">${esc(lines.join("\n"))}</div></div>`;
 }
 
-// ================== معلم: کتاب ← فصل ← درس ← بانک سؤال ==================
-let teacherGrade = 4;
-let selectedQuestionIds = new Set();
-let customQuestions = [];
-
-function setTeacherGrade(g) {
-  teacherGrade = g;
-  selectedQuestionIds.clear();
-  customQuestions = [];
-  document.getElementById('tg4').classList.toggle('active', g === 4);
-  document.getElementById('tg5').classList.toggle('active', g === 5);
-  populateTextbooks();
+// ===== معلم: بانک و تکلیف =====
+let tg=4, selIds=new Set();
+function setTeacherGrade(g){ tg=g; selIds.clear(); document.getElementById('tg4').classList.toggle('active',g===4); document.getElementById('tg5').classList.toggle('active',g===5); populateTextbooks(); }
+function populateTextbooks(){ document.getElementById('tbSelect').innerHTML=Object.keys(CURRICULUM[tg]).map(b=>`<option>${esc(b)}</option>`).join(''); populateChapters(); }
+function populateChapters(){ const b=document.getElementById('tbSelect').value; document.getElementById('chapterSelect').innerHTML=Object.keys(CURRICULUM[tg][b]).map(c=>`<option>${esc(c)}</option>`).join(''); populateLessons(); }
+function populateLessons(){ const b=document.getElementById('tbSelect').value, c=document.getElementById('chapterSelect').value; document.getElementById('lessonSelect').innerHTML=(CURRICULUM[tg][b][c]||[]).map(l=>`<option>${esc(l)}</option>`).join(''); renderBank(); }
+function getCurQs(){ return getQs(tg, document.getElementById('tbSelect').value, document.getElementById('chapterSelect').value, document.getElementById('lessonSelect').value); }
+function renderBank(){
+  const qs=getCurQs(); document.getElementById('bankCount').textContent=`این درس: ${fa(qs.length)} سؤال`;
+  document.getElementById('bankBox').innerHTML=qs.map(q=>`<label class="bank-item"><input type="checkbox" onchange="toggleQ('${q.id}',this.checked)" ${selIds.has(q.id)?'checked':''}/> <span><b>${esc(q.q)}</b> <span class="muted">(${q.type==='mcq'?'چندگزینه‌ای':q.type==='short'?'کوتاه':'تشریحی'})</span></span></label>`).join('');
   updateSelectedSummary();
 }
-function populateTextbooks() {
-  const sel = document.getElementById('tbSelect');
-  const books = Object.keys(CURRICULUM[teacherGrade] || {});
-  sel.innerHTML = books.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
-  populateChapters();
+function toggleQ(id,c){ c?selIds.add(id):selIds.delete(id); updateSelectedSummary(); }
+function pickRandom(n){ getCurQs().slice(0,n).forEach(q=>selIds.add(q.id)); renderBank(); }
+function clearSelection(){ selIds.clear(); renderBank(); }
+function updateSelectedSummary(){ document.getElementById('selectedSummary').textContent=`انتخاب‌شده: ${fa(selIds.size)} سؤال`; }
+function setDeadlinePreset(h){ const d=new Date(Date.now()+h*3600000); document.getElementById('deadlineInput').value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16); updateDeadlinePreview(); }
+function setPastDeadline(){ const d=new Date(Date.now()-7200000); document.getElementById('deadlineInput').value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16); updateDeadlinePreview(); }
+function updateDeadlinePreview(){ const v=document.getElementById('deadlineInput').value; document.getElementById('deadlinePreview').textContent=v?`مهلت: ${fmtT(new Date(v).getTime())}`:"بدون مهلت"; }
+function renderTargetStudents(){
+  const c=getSelectedClass(), box=document.getElementById('targetStudentsBox');
+  if(!box)return; if(!c){ box.innerHTML=`<span class="muted">کلاسی انتخاب نشده.</span>`; return; }
+  box.innerHTML=c.students.map(s=>`<label style="margin:3px;font-size:12px"><input type="checkbox" class="tstu" value="${esc(s.name)}" checked style="width:auto"/> ${esc(s.name)}</label>`).join('') || `<span class="muted">دانش‌آموزی ثبت نشده.</span>`;
 }
-function populateChapters() {
-  const book = document.getElementById('tbSelect').value;
-  const sel = document.getElementById('chapterSelect');
-  const chapters = Object.keys(CURRICULUM[teacherGrade]?.[book] || {});
-  sel.innerHTML = chapters.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  populateLessons();
+function createTask(){
+  const qs=getCurQs().filter(q=>selIds.has(q.id)); if(!qs.length)return alert("حداقل یک سؤال انتخاب کنید.");
+  const dlv=document.getElementById('deadlineInput').value;
+  const task={id:"T"+Date.now(), title:document.getElementById('newTitle').value.trim()||"تکلیف کلاسی", book:document.getElementById('tbSelect').value, chapter:document.getElementById('chapterSelect').value, lesson:document.getElementById('lessonSelect').value, deadline:dlv?new Date(dlv).getTime():null, targetStudents:[...document.querySelectorAll('.tstu:checked')].map(c=>c.value), questions:qs};
+  const code="T-"+enc(task);
+  document.getElementById('createdTaskBox').classList.remove('hidden');
+  document.getElementById('createdTaskBox').innerHTML=`<p class="muted">کد تکلیف برای گروه ایتا:</p><div class="code-box" id="tcode">${code}</div><button class="small-btn" onclick="copyEl('tcode')">کپی کد</button><button class="small-btn" onclick="document.getElementById('taskCodeInput').value='${code}';loadTaskFromInput();switchView('student')">تست به‌عنوان دانش‌آموز</button>`;
 }
-function populateLessons() {
-  const book = document.getElementById('tbSelect').value;
-  const chapter = document.getElementById('chapterSelect').value;
-  const sel = document.getElementById('lessonSelect');
-  const lessons = CURRICULUM[teacherGrade]?.[book]?.[chapter] || [];
-  sel.innerHTML = lessons.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
-  selectedQuestionIds.clear();
-  renderBank();
-}
-function getCurrentLessonQuestions() {
-  const book = document.getElementById('tbSelect').value;
-  const chapter = document.getElementById('chapterSelect').value;
-  const lesson = document.getElementById('lessonSelect').value;
-  return getLessonQuestions(teacherGrade, book, chapter, lesson);
-}
-function getFilteredQuestions() {
-  const typ = document.getElementById('bankType').value;
-  const kw = (document.getElementById('bankSearch').value || "").trim().toLowerCase();
-  let list = getCurrentLessonQuestions();
-  if (typ !== "all") list = list.filter(q => q.type === typ);
-  if (kw) list = list.filter(q => (q.q + " " + (q.topic||"")).toLowerCase().includes(kw));
-  return list;
-}
-function renderBank() {
-  const list = getFilteredQuestions();
-  const box = document.getElementById('bankBox');
-  const all = getCurrentLessonQuestions();
-  document.getElementById('bankCount').textContent = `این درس: ${fa(all.length)} سؤال (نمایش ${fa(list.length)})`;
-  if (!list.length) {
-    box.innerHTML = `<p class="muted">سؤالی با این فیلتر نیست.</p>`;
-    return;
-  }
-  box.innerHTML = list.map(item => `
-    <label class="bank-item">
-      <input type="checkbox" onchange="toggleQuestion('${item.id}', this.checked)" ${selectedQuestionIds.has(item.id)?'checked':''} />
-      <span>
-        <b>${esc(item.q)}</b><br/>
-        <span class="muted">${item.type==='mcq'?'چندگزینه‌ای':item.type==='short'?'کوتاه':'تشریحی'} • ${esc(item.diff||"")}</span>
-      </span>
-    </label>
-  `).join('');
-}
-function toggleQuestion(id, checked) {
-  if (checked) selectedQuestionIds.add(id); else selectedQuestionIds.delete(id);
-  updateSelectedSummary();
-}
-function pickRandom(n) {
-  const list = getFilteredQuestions();
-  if (!list.length) return alert("سؤالی در این درس نیست.");
-  const rand = seededRandom(Date.now().toString());
-  shuffleWithRand(list, rand).slice(0,n).forEach(q => selectedQuestionIds.add(q.id));
-  renderBank();
-  updateSelectedSummary();
-}
-function pickAll() {
-  getFilteredQuestions().forEach(q => selectedQuestionIds.add(q.id));
-  renderBank();
-  updateSelectedSummary();
-}
-function clearSelection() {
-  selectedQuestionIds.clear();
-  renderBank();
-  updateSelectedSummary();
-}
-function updateSelectedSummary() {
-  const el = document.getElementById('selectedSummary');
-  if (el) el.textContent = `انتخاب‌شده از بانک: ${fa(selectedQuestionIds.size)} سؤال + دلخواه: ${fa(customQuestions.length)}`;
-}
-function addCustomQuestion() {
-  const type = document.getElementById('customType').value;
-  const q = document.getElementById('customQ').value.trim();
-  const optsRaw = document.getElementById('customOpts').value.trim();
-  const ansRaw = document.getElementById('customAns').value.trim();
-  const exp = document.getElementById('customExp').value.trim();
-  if (!q) return alert("متن سؤال را بنویسید.");
-  const item = {
-    id:"c"+Date.now(), type, q, diff:"معلم", topic:"سؤال معلم", explain: exp || ""
-  };
-  if (type === "mcq") {
-    item.options = optsRaw.split("~").map(s=>s.trim()).filter(Boolean);
-    const correct = item.options.findIndex(o => normalizeDigits(o) === normalizeDigits(ansRaw));
-    item.answer = correct >= 0 ? correct : 0;
-  } else if (type === "short") {
-    item.answers = ansRaw.split("~").map(s=>s.trim()).filter(Boolean);
-  } else {
-    item.sample = exp || ansRaw || "پاسخ نمونه";
-    item.keywords = ansRaw.split("~").map(s=>s.trim()).filter(Boolean);
-    item.rubric = ["پاسخ کامل و مرتبط با سؤال"];
-  }
-  customQuestions.push(item);
-  // اضافه به کش بانک همین درس
-  const book = document.getElementById('tbSelect').value;
-  const chapter = document.getElementById('chapterSelect').value;
-  const lesson = document.getElementById('lessonSelect').value;
-  const key = `${teacherGrade}|${book}|${chapter}|${lesson}`;
-  if (!questionCache[key]) getLessonQuestions(teacherGrade, book, chapter, lesson);
-  questionCache[key].push(item);
-  document.getElementById('customQ').value = "";
-  renderBank();
-  updateSelectedSummary();
-  alert("سؤال اضافه شد ✅");
+function addStudentResult(){ const d=dec(document.getElementById('resultCodeInput').value); if(!d)return alert("کد نامعتبر"); classResults.push(d); store.set("ty_results",classResults); renderClassStats(); }
+function renderClassStats(){
+  const box=document.getElementById('classStats'), list=document.getElementById('resultsList');
+  if(!classResults.length){ box.innerHTML=`<span class="muted">هنوز نتیجه‌ای نیست.</span>`; list.innerHTML=""; return; }
+  const late=classResults.filter(r=>r.isLate).length, avg=Math.round(classResults.reduce((s,r)=>s+r.pct,0)/classResults.length);
+  box.innerHTML=`<div class="stat"><div>پاسخ‌ها<br>${fa(classResults.length)}</div><div>میانگین<br>${fa(avg)}٪</div><div class="${late?'late':''}">تأخیر<br>${fa(late)}</div></div>`;
+  list.innerHTML=classResults.slice().reverse().map(r=>`<div class="result-item ${r.isLate?'late':''}"><b>👤 ${esc(r.student)}</b> — ${fa(r.score)}/${fa(r.total)} ${r.isLate?`<span class="badge red">تأخیر ${dur(r.lateMs)}</span>`:`<span class="badge green">به‌موقع</span>`} ${r.motherNote?`<div class="warn-box">یادداشت مادر: ${esc(r.motherNote)}</div>`:""}</div>`).join('');
 }
 
-// مهلت
-function setDeadlinePreset(hours) {
-  const d = new Date(Date.now() + hours*3600000);
-  const local = new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,16);
-  document.getElementById('deadlineInput').value = local;
-  updateDeadlinePreview();
+// ===== راهنما و تب‌ها =====
+function askTeacher(){ const t=document.getElementById('askText').value.trim(); if(t.length<3)return; document.getElementById('askMsg').textContent="ثبت شد ✅"; document.getElementById('askText').value=""; }
+function switchView(v){
+  ['student','teacher','admin','guide'].forEach(x=>{ document.getElementById(`view-${x}`).classList.toggle('hidden', x!==v); document.getElementById(`tab-${x}`).classList.toggle('active', x===v); });
+  if(v==='teacher') renderTeacherGate(); if(v==='admin') renderAdminGate();
 }
-function setPastDeadline() {
-  const d = new Date(Date.now() - 2*3600000);
-  const local = new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,16);
-  document.getElementById('deadlineInput').value = local;
-  updateDeadlinePreview();
-}
-function updateDeadlinePreview() {
-  const val = document.getElementById('deadlineInput').value;
-  const el = document.getElementById('deadlinePreview');
-  if (!val) { el.textContent = "مهلتی انتخاب نشده."; return; }
-  const ts = new Date(val).getTime();
-  el.textContent = `مهلت: ${fmtFaTime(ts)} — ${ts > Date.now() ? "باقی‌مانده: "+humanDuration(ts-Date.now()) : "گذشته است"}`;
-}
-
-function createTask() {
-  if (!teacherProfile) return alert("ابتدا وارد پنل معلم شوید.");
-  const title = document.getElementById('newTitle').value.trim() || "تکلیف کلاسی";
-  const book = document.getElementById('tbSelect').value;
-  const chapter = document.getElementById('chapterSelect').value;
-  const lesson = document.getElementById('lessonSelect').value;
-  const all = getLessonQuestions(teacherGrade, book, chapter, lesson);
-  const fromBank = all.filter(q => selectedQuestionIds.has(q.id));
-  const qs = [...fromBank, ...customQuestions];
-  if (!qs.length) return alert("حداقل یک سؤال انتخاب یا اضافه کنید.");
-
-  const dlVal = document.getElementById('deadlineInput').value;
-  const deadline = dlVal ? new Date(dlVal).getTime() : null;
-  const targetStudents = [...document.querySelectorAll('.target-student-cb:checked')].map(cb => cb.value);
-
-  const taskObj = {
-    id:"T"+Date.now(), title, grade:teacherGrade, book, chapter, lesson,
-    deadline, targetStudents, questions:qs
-  };
-  const code = "T-" + encodeData(taskObj);
-  const link = location.origin + location.pathname + "#task=" + code;
-  createdTasks.push(taskObj);
-  store.set("tamrinyar_tasks", createdTasks);
-
-  const box = document.getElementById('createdTaskBox');
-  box.classList.remove('hidden');
-  box.innerHTML = `
-    <p class="muted"><b>تکلیف ساخته شد (${fa(qs.length)} سؤال). کد یا لینک را در گروه/چت ایتا بفرستید:</b></p>
-    ${targetStudents.length ? `<p class="muted">گیرندگان: ${targetStudents.map(esc).join("، ")}</p>` : ""}
-    <div class="code-box" id="taskCodeText">${code}</div>
-    <button class="small-btn" onclick="copyEl('taskCodeText')">کپی کد تکلیف</button>
-    <div class="code-box" id="taskLinkText">${link}</div>
-    <button class="small-btn" onclick="copyEl('taskLinkText')">کپی لینک مستقیم تکلیف</button>
-    <button class="small-btn" onclick="previewTask('${code}')">آزمایش به‌عنوان دانش‌آموز</button>
-  `;
-}
-function previewTask(code) {
-  document.getElementById('taskCodeInput').value = code;
-  loadTaskFromInput();
-  switchView('student');
-}
-
-// کارنامه معلم
-function addStudentResult() {
-  const raw = document.getElementById('resultCodeInput').value.trim();
-  if (!raw) return alert("کد یا لینک نتیجه را وارد کنید.");
-  const dec = decodeData(raw);
-  if (!dec || dec.score === undefined) return alert("کد نتیجه نامعتبر است.");
-  classResults.push(dec);
-  store.set("tamrinyar_results", classResults);
-  document.getElementById('resultCodeInput').value = "";
-  renderClassStats();
-  alert(`نتیجه ${dec.student || "دانش‌آموز"} اضافه شد ✅`);
-}
-function renderClassStats() {
-  const box = document.getElementById('classStats');
-  const listBox = document.getElementById('resultsList');
-  if (!classResults.length) {
-    box.innerHTML = `<span class="muted">هنوز نتیجه‌ای ثبت نشده. دانش‌آموز پس از حل، کد R-... می‌فرستد یا در همین دستگاه خودکار ثبت می‌شود.</span>`;
-    listBox.innerHTML = "";
-    return;
-  }
-  const totalStudents = classResults.length;
-  const lateCount = classResults.filter(r => r.isLate).length;
-  const avg = Math.round(classResults.reduce((s,r)=>s+(r.pct||0),0)/totalStudents);
-  box.innerHTML = `
-    <div class="stat">
-      <div>پاسخ‌ها<br>${fa(totalStudents)}</div>
-      <div>میانگین<br>${fa(avg)}٪</div>
-      <div class="${lateCount?'late':''}">با تأخیر<br>${fa(lateCount)} نفر</div>
-      <div>به‌موقع<br>${fa(totalStudents-lateCount)} نفر</div>
-    </div>
-  `;
-  listBox.innerHTML = classResults.slice().reverse().map(r => `
-    <div class="result-item ${r.isLate?'late':''}">
-      <b>👤 ${esc(r.student)}</b> — ${fa(r.score)}/${fa(r.total)} (${fa(r.pct)}٪)
-      ${r.isLate ? `<span class="badge red">تأخیر: ${humanDuration(r.lateMs)}</span>` : `<span class="badge green">به‌موقع</span>`}<br/>
-      <span class="muted">عنوان: ${esc(r.title||"-")} | مهلت: ${r.deadline?fmtFaTime(r.deadline):"-"} | ارسال: ${fmtFaTime(r.submittedAt)}</span>
-      ${(r.motherNote||r.motherNeedsHelp) ? `<div class="warn-box">👩‍👧 یادداشت مادر (${r.motherRef==="general"?"عمومی":"سؤال "+fa(Number(r.motherRef)+1)}): ${esc(r.motherNote||"-")} ${r.motherNeedsHelp?"[نیاز به بررسی]":""}</div>` : ""}
-      <details style="margin-top:6px">
-        <summary class="muted" style="cursor:pointer">مشاهده پاسخ‌های دانش‌آموز</summary>
-        ${(r.details||[]).map((d,i)=>`<div style="font-size:11px;margin-top:4px;padding:4px;background:var(--bg);border-radius:6px">
-          <b>${fa(i+1)}) ${esc(d.q)}</b><br/>
-          پاسخ دانش‌آموز: ${esc(d.studentAnswer)}<br/>
-          پاسخ صحیح/نمونه: ${esc(d.correctAnswer)}<br/>
-          وضعیت: ${d.ok?"✅":"❌ / نیاز به بررسی"}
-        </div>`).join('')}
-      </details>
-    </div>
-  `).join('');
-}
-
-// راهنما و پرسش
-const guides = [
-  {title:"کسرها (چهارم و پنجم)", steps:["از بچه بپرس برای جمع کسرها چه چیزی باید یکسان باشد؟ (مخرج)","با کاغذ تاشده ۱/۲ و ۱/۴ را نشان بده.","اشتباه رایج: جمع کردن صورت و مخرج با هم."]},
-  {title:"اعداد اعشاری", steps:["ممیزها را زیر هم بنویس.","اگر رقم کم بود صفر اضافه کن (۰/۵=۰/۵۰).","اشتباه رایج: تراز نکردن ممیز."]},
-  {title:"نسبت و درصد (پنجم)", steps:["نسبت مقایسه دو مقدار با تقسیم است.","درصد یعنی از هر ۱۰۰؛ ۲۵٪ یک‌چهارم است."]},
-  {title:"علوم: مخلوط و تغییر شیمیایی", steps:["مخلوط: سالاد، آب و نمک.","تغییر شیمیایی: زنگ زدن آهن (ماده جدید).","تغییر فیزیکی: آب شدن یخ."]}
-];
-function renderGuides() {
-  document.getElementById('guideBox').innerHTML = guides.map((g,i)=>`
-    <div style="margin-bottom:12px">
-      <span class="badge">راهنما ${fa(i+1)}</span>
-      <p><b>${g.title}</b></p>
-      ${g.steps.map((s,idx)=>`<div class="guide-step"><b>گام ${fa(idx+1)}:</b> ${s}</div>`).join('')}
-    </div>
-  `).join('');
-}
-let memoryAsk = [];
-function getAsks() { try { return JSON.parse(localStorage.getItem('tamrinyar_asks')||'[]'); } catch { return memoryAsk; } }
-function saveAsks(l) { try { localStorage.setItem('tamrinyar_asks', JSON.stringify(l)); } catch { memoryAsk = l; } }
-function askTeacher() {
-  const txt = document.getElementById('askText').value.trim();
-  const msg = document.getElementById('askMsg');
-  if (txt.length < 3) { msg.textContent = "لطفاً سؤال را کامل‌تر بنویسید."; return; }
-  const list = getAsks();
-  list.unshift({text:txt, date:new Date().toLocaleTimeString('fa-IR')});
-  saveAsks(list);
-  document.getElementById('askText').value = "";
-  msg.textContent = "سؤال ثبت شد ✅";
-  renderAsks();
-}
-function renderAsks() {
-  const list = getAsks();
-  const box = document.getElementById('askList');
-  if (!list.length) { box.textContent = "موردی ثبت نشده است."; return; }
-  box.innerHTML = list.map(a=>`<div class="q"><p>${esc(a.text)}</p><span class="muted">${a.date}</span></div>`).join('');
-}
-
-function switchView(v) {
-  ['student','teacher','guide','ask'].forEach(x => {
-    document.getElementById(`view-${x}`).classList.toggle('hidden', x !== v);
-    document.getElementById(`tab-${x}`).classList.toggle('active', x === v);
-  });
-  if (v === 'teacher') {
-    renderTeacherGate();
-    populateTextbooks();
-    renderRoster();
-    renderClassStats();
-    updateSelectedSummary();
-  }
-  if (v === 'ask') renderAsks();
-}
-
-function handleUrlHash() {
-  if (location.hash.startsWith("#task=")) {
-    const code = location.hash.slice(6);
-    document.getElementById('taskCodeInput').value = code;
-    loadTaskFromInput();
-  }
-}
+function handleHash(){ if(location.hash.startsWith("#task=")){ document.getElementById('taskCodeInput').value=location.hash.slice(6); loadTaskFromInput(); } }
 
 // شروع
-populateTextbooks();
-populateFreeTextbooks();
-renderGuides();
-renderAsks();
-renderTeacherGate();
-renderRoster();
-renderClassStats();
-updateSelectedSummary();
-handleUrlHash();
+populateFreeBooks(); populateTextbooks(); renderAdminGate(); renderTeacherGate(); renderClassStats(); handleHash();
 </script>
 </body>
 </html>
